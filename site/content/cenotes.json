@@ -56,7 +56,7 @@
       "type": "cavern", "level": "open-water", "snorkel": false,
       "depthM": null, "diveMinM": null, "diveMaxM": 7,
       "products": ["cenote-diving"],
-      "photo": null, "art": "cenote-shaft",
+      "photo": "cenote-dreamgate", "art": "cenote-shaft",
       "plan": { "v": 1, "w": 1600, "h": 866, "credit": null }
     },
     {

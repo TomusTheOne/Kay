@@ -63,6 +63,9 @@ SLOTS = {
     "cenote-tak-be-luum": ("cenote-tak-be-luum", 1200, 800, 0.55, 0.55),
     "cenote-nicte-ha":    ("cenote-nicte-ha",    1200, 800, 0.50, 0.50),
     "cenote-nohoch-nah-chich": ("cenote-nohoch-nah-chich", 1200, 800, 0.50, 0.58),
+    # A diver in sidemount lighting the pale rock of Dreamgate. The source
+    # arrived at 1280 px, so the slot stops short of that.
+    "cenote-dreamgate": ("cenote-dreamgate", 1200, 800, 0.45, 0.50),
     # Kay's latest dive at Dos Ojos, Barbie Line and Bat Cave, for the
     # cenote's own page. The sources arrived at 1280 px, so the slots stop
     # short of that rather than upscale.
