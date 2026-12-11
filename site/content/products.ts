@@ -96,7 +96,7 @@ export const ALWAYS_INCLUDED = data.alwaysIncluded as string[];
  * The home page's gallery tiles: a photograph slot, or a video in
  * public/assets/video/ (with a .webp poster of the same name).
  */
-export const GALLERY = data.gallery as { photo?: string; video?: string; tall: boolean }[];
+export const GALLERY = data.gallery as { photo?: string; video?: string; tall: boolean; width?: number; height?: number }[];
 export const PICKUPS = data.pickups as Pickup[];
 export const SCHEDULES = data.schedules as Schedule[];
 export const SCHEDULE_LIMITS = data.scheduleLimits as {

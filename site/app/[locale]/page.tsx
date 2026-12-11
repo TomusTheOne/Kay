@@ -434,7 +434,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <figure className="gal__t" key={key}>
                   {g.video
                     ? <GalleryVideo src={`/assets/video/${g.video}.mp4`} poster={`/assets/video/${g.video}.webp`}
-                                    label={t.gallery.captions[key]} play={t.gallery.play} pause={t.gallery.pause} />
+                                    label={t.gallery.captions[key]} play={t.gallery.play} pause={t.gallery.pause}
+                                    width={g.width} height={g.height} />
                     : <Plate photo={g.photo!} art="cenote-shaft" alt={t.gallery.captions[key]} />}
                   <figcaption>{t.gallery.captions[key]}</figcaption>
                 </figure>

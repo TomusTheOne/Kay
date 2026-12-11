@@ -262,6 +262,16 @@
     {
       "photo": "gallery-bull-shark",
       "tall": false
+    },
+    {
+      "video": "gallery-dos-ojos-light",
+      "tall": false,
+      "width": 816,
+      "height": 432
+    },
+    {
+      "photo": "gallery-dos-ojos-pillars",
+      "tall": false
     }
   ],
   "pickups": [
