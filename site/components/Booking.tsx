@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { PRODUCTS, PICKUPS, SCHEDULES, DEPOSIT_RATE, type Product } from "@/content/products";
+import { PRODUCTS, PICKUPS, SCHEDULES, DEPOSIT_RATE, unitPrice, type Product } from "@/content/products";
 import { siteSlots, sitesLabel } from "@/content/cenotes";
 import type { Dictionary } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
@@ -112,14 +112,16 @@ export default function Booking({
   const dateClosed = date !== "" && closedDays.has(date);
 
   // Pickup is per booking — one van, not one seat.
-  const total = useMemo(() => option.price * divers + pick.price, [option, divers, pick]);
+  // Per diver at the size of this booking: some options are cheaper from two divers.
+  const unit = useMemo(() => unitPrice(option, divers), [option, divers]);
+  const total = useMemo(() => unit.usd * divers + pick.price, [unit, divers, pick]);
 
   /* Mercado Pago debits PESOS. Sending a diver to a checkout showing a number
      they have never seen — with a currency the page never mentioned — is how a
      booking turns into a chargeback, so the slate says it before they leave. */
   const totalMxn = useMemo(
-    () => option.priceMxn * divers + pick.priceMxn,
-    [option, divers, pick],
+    () => unit.mxn * divers + pick.priceMxn,
+    [unit, divers, pick],
   );
   const deposit = useMemo(() => Math.round(totalMxn * DEPOSIT_RATE), [totalMxn]);
 

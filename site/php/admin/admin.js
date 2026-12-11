@@ -78,8 +78,11 @@
       const item = form.querySelector("[data-quote-item]");
       const divers = form.querySelector("[data-quote-divers]");
       const pickup = form.querySelector("[data-quote-pickup]");
-      const each = prices.items[item && item.value];
+      const key = item && item.value;
       const n = Math.max(1, Math.min(8, parseInt(divers && divers.value, 10) || 1));
+      // Same rule as kay_unit_price(): a group price applies from two divers.
+      const group = prices.group && prices.group[key];
+      const each = n >= 2 && group !== undefined ? group : prices.items[key];
       if (each === undefined) { out.textContent = ""; return; }
       const total = each * n + (prices.pickups[pickup && pickup.value] || 0);
       out.textContent = label + " " + fmt.format(total) + " MXN";

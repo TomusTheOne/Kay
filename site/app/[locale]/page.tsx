@@ -302,6 +302,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                           <b>${o.price}</b>
                         </li>
                       ))}
+                      {p.options.filter((o) => o.groupPrice != null).map((o) => (
+                        <li key={`${o.dives}-group`}>
+                          <span>{t.products.groupEach}</span>
+                          <b>${o.groupPrice}</b>
+                        </li>
+                      ))}
                       <li className="prices__note"><span>{t.products.perDiver}</span></li>
                     </ul>
 

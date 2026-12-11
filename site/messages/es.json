@@ -55,6 +55,7 @@
     "dive": "inmersión",
     "dives": "inmersiones",
     "perDiver": "por persona",
+    "groupEach": "2 o más, c/u",
     "depth": "Prof. máx.",
     "time": "Tiempo de fondo",
     "where": "Dónde",
@@ -157,7 +158,7 @@
     "items": {
       "cenote-diving": {
         "title": "Buceo en cenotes en Tulum — precios y requisitos | Kay Diving",
-        "description": "Buceo guiado en los cenotes de Tulum: dos o tres inmersiones, equipo, entradas y transporte a los sitios incluidos. Desde $200 USD. Se requiere Open Water.",
+        "description": "Buceo guiado en los cenotes de Tulum: dos o tres inmersiones, equipo, entradas y transporte a los sitios incluidos. Desde $170 USD. Se requiere Open Water.",
         "h1": "Buceo en cenotes en Tulum",
         "lede": "Dos o tres inmersiones dentro de las cavernas inundadas de la Riviera Maya, con un guía que conoce cada una. Los cenotes del día los eliges con nosotros.",
         "who": "Esta salida es para buzos certificados. Con Open Water entras a los cenotes que se quedan dentro de los dieciocho metros, que son la mayoría y los más bonitos en cuanto a luz. Angelita y El Pit se bucean a treinta metros, y ésos piden Advanced Open Water o Deep Diver — no es una regla nuestra, es la profundidad. Si nunca has buceado, lo tuyo no es esto todavía: empieza por el Discover Scuba, que existe exactamente para eso. Vamos cuatro buzos por guía como máximo, y la proporción no se negocia: si son más, van más guías — un grupo de ocho se lleva junto, con dos.",
@@ -195,7 +196,7 @@
           },
           {
             "q": "¿Cuánto cuesta?",
-            "a": "Dos inmersiones $200 USD por persona, tres inmersiones $250 USD. Equipo, entrada a los cenotes, traslado entre sitios y snacks van incluidos; el transporte desde tu hotel se agrega aparte."
+            "a": "Dos inmersiones $170 USD por persona, tres inmersiones $220 USD. Equipo, entrada a los cenotes, traslado entre sitios y snacks van incluidos; el transporte desde tu hotel se agrega aparte."
           }
         ]
       },
@@ -276,7 +277,7 @@
           },
           {
             "q": "¿Cuánto cuesta?",
-            "a": "Una inmersión $140 USD por persona, dos inmersiones $200 USD. Equipo, entrada al cenote, traslado al sitio y snacks van incluidos."
+            "a": "Una inmersión $140 USD por persona, dos inmersiones $170 USD. Equipo, entrada al cenote, traslado al sitio y snacks van incluidos."
           },
           {
             "q": "¿Y si después quiero certificarme?",
@@ -286,7 +287,7 @@
       },
       "reef-cenote": {
         "title": "Arrecife y cenote en un día, en Tulum | Kay Diving",
-        "description": "Dos inmersiones en un día: el arrecife de Tankah en agua salada y Casa Cenote en agua dulce. Equipo, entradas y traslados incluidos. $200 USD. Open Water.",
+        "description": "Dos inmersiones en un día: el arrecife de Tankah en agua salada y Casa Cenote en agua dulce. Equipo, entradas y traslados incluidos. $170 USD. Open Water.",
         "h1": "Arrecife y cenote en un día",
         "lede": "Las dos mitades de lo que hace especial a esta costa, en la misma mañana: el arrecife frente a Tankah y el agua dulce de Casa Cenote.",
         "who": "Para buzos certificados Open Water que tienen un solo día y no quieren elegir entre las dos cosas. Es también la mejor manera de entender por qué la gente viene a bucear aquí: en pocos kilómetros cambian el agua, la luz, la vida y la sensación. En los cenotes vamos cuatro buzos por guía como máximo, y la proporción no se negocia: si son más, van más guías.",
@@ -312,7 +313,7 @@
           },
           {
             "q": "¿Qué incluye?",
-            "a": "Las dos inmersiones, el equipo, la entrada al cenote, el traslado entre los sitios y los snacks. $200 USD por persona."
+            "a": "Las dos inmersiones, el equipo, la entrada al cenote, el traslado entre los sitios y los snacks. $170 USD por persona."
           },
           {
             "q": "¿Hay corriente en el arrecife?",
@@ -367,7 +368,7 @@
       },
       "bull-sharks": {
         "title": "Buceo con tiburones toro en Playa del Carmen | Kay Diving",
-        "description": "Dos inmersiones desde barco con tiburones toro frente a Playa del Carmen, de noviembre a marzo. Salimos de Tulum. $250 USD. Advanced Open Water.",
+        "description": "Dos inmersiones desde barco con tiburones toro frente a Playa del Carmen, de noviembre a marzo. Salimos de Tulum. $250 USD, o $220 por persona desde 2 buzos. Advanced Open Water.",
         "h1": "Buceo con tiburones toro",
         "lede": "Cada invierno las hembras de tiburón toro llegan a la costa de Playa del Carmen. Manejamos los cuarenta y cinco minutos y nos metemos a verlas.",
         "who": "Para buzos con Advanced Open Water o equivalente, sin excepciones — es buceo desde barco, en mar abierto, con animales grandes. Si tienes el Open Water y quieres hacer esto, el camino es el Advanced primero.",
@@ -397,7 +398,7 @@
           },
           {
             "q": "¿Qué incluye?",
-            "a": "Las dos inmersiones, el equipo, el traslado desde Tulum y los snacks. $250 USD por persona."
+            "a": "Las dos inmersiones, el equipo, el traslado desde Tulum y los snacks. $250 USD si vienes solo; desde 2 buzos, $220 USD por persona."
           }
         ]
       },

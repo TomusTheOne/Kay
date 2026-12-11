@@ -50,15 +50,14 @@ $base = ['product' => 'cenote-diving', 'option' => 3, 'date' => '2099-12-01',
          'name' => 'T', 'email' => 't@e.com', 'locale' => 'en'];
 
 $q = kay_quote($base);
-check('cenote diving, 3 dives, 3 divers', $q['total_usd'], 750);
-check('deposit is 30%',                   $q['deposit_usd'], 225);
+check('cenote diving, 3 dives, 3 divers', $q['total_usd'], 660);
+check('deposit is 30%',                   $q['deposit_usd'], 198);
 
-echo "\nPesos are Kay's own figures, never a converted dollar price\n";
-// He works at 16 to the dollar everywhere but Discover Scuba's single dive,
-// which he rounded to 2300. A single rate cannot reproduce that, so both
-// currencies are carried and the peso one is what gets charged.
-check('3 x 3 cenote dives in pesos', kay_quote($base)['total_mxn'], 12000);
-check('the deposit in pesos',        kay_quote($base)['deposit_mxn'], 3600);
+echo "\nPesos are carried in the catalogue, at Kay's rate of 18\n";
+// Both currencies are carried and the peso one is what gets charged, so a
+// rate set anywhere else can never move what the card is debited.
+check('3 x 3 cenote dives in pesos', kay_quote($base)['total_mxn'], 11880);
+check('the deposit in pesos',        kay_quote($base)['deposit_mxn'], 3564);
 
 // The slate in the browser computes the deposit from DEPOSIT_RATE in
 // content/products.ts, which reads the same key. If the rate ever moves back
@@ -73,34 +72,33 @@ check('products.json is where it lives',
       isset(kay_catalogue()['depositRate']), true);
 $ds1 = kay_quote(['product' => 'discover-scuba', 'option' => 1, 'divers' => 1] + $base);
 check('discover scuba, one dive, in dollars', $ds1['total_usd'], 140);
-check('...and the 2300 pesos he actually asks', $ds1['total_mxn'], 2300);
-check('which is NOT 140 x 16',                 $ds1['total_mxn'] === 140 * 16, false);
+check('...and 2520 pesos, at 18 to the dollar', $ds1['total_mxn'], 2520);
 
 echo "\nA diver may settle the whole thing now, and cannot be charged more\n";
-// 3 cenote dives x 3 divers: 12,000 MXN, deposit 3,600.
-check('a deposit is the default',        kay_quote($base)['charge_mxn'], 3600);
+// 3 cenote dives x 3 divers: 11,880 MXN, deposit 3,564.
+check('a deposit is the default',        kay_quote($base)['charge_mxn'], 3564);
 check('and says so',                     kay_quote($base)['pay'], 'deposit');
-check('paying in full charges the total', kay_quote(['pay' => 'full'] + $base)['charge_mxn'], 12000);
-check('in dollars too',                  kay_quote(['pay' => 'full'] + $base)['charge_usd'], 750);
+check('paying in full charges the total', kay_quote(['pay' => 'full'] + $base)['charge_mxn'], 11880);
+check('in dollars too',                  kay_quote(['pay' => 'full'] + $base)['charge_usd'], 660);
 check('and says so',                     kay_quote(['pay' => 'full'] + $base)['pay'], 'full');
 check('asking for a deposit explicitly is a deposit',
-      kay_quote(['pay' => 'deposit'] + $base)['charge_mxn'], 3600);
+      kay_quote(['pay' => 'deposit'] + $base)['charge_mxn'], 3564);
 // The browser picks which of two figures to charge, never what they are.
 check('the full price cannot be sent from the browser',
-      kay_quote(['pay' => 'full', 'total_mxn' => 1, 'priceMxn' => 1] + $base)['charge_mxn'], 12000);
+      kay_quote(['pay' => 'full', 'total_mxn' => 1, 'priceMxn' => 1] + $base)['charge_mxn'], 11880);
 // Every other value falls through to the deposit, so a stale page or a
 // tampered payload can only ever charge less than the diver agreed to.
 foreach (['FULL', 'full ', 'todo', '1', 'true', ''] as $odd) {
-    check("'" . $odd . "' is not full", kay_quote(['pay' => $odd] + $base)['charge_mxn'], 3600);
+    check("'" . $odd . "' is not full", kay_quote(['pay' => $odd] + $base)['charge_mxn'], 3564);
 }
 echo "\nPickup is charged per booking, not per diver\n";
-check('meeting point is free',      kay_quote(['pickup' => 'meeting-point'] + $base)['total_usd'], 750);
-check('town pickup adds 20 once',   kay_quote(['pickup' => 'tulum-town'] + $base)['total_usd'], 770);
-check('return-only adds 10 once',   kay_quote(['pickup' => 'outside-town'] + $base)['total_usd'], 760);
+check('meeting point is free',      kay_quote(['pickup' => 'meeting-point'] + $base)['total_usd'], 660);
+check('town pickup adds 20 once',   kay_quote(['pickup' => 'tulum-town'] + $base)['total_usd'], 680);
+check('return-only adds 10 once',   kay_quote(['pickup' => 'outside-town'] + $base)['total_usd'], 670);
 check('pickup does not scale with divers',
-      kay_quote(['pickup' => 'tulum-town', 'divers' => 6] + $base)['total_usd'], 250 * 6 + 20);
+      kay_quote(['pickup' => 'tulum-town', 'divers' => 6] + $base)['total_usd'], 220 * 6 + 20);
 check('and not in pesos either',
-      kay_quote(['pickup' => 'tulum-town', 'divers' => 6] + $base)['total_mxn'], 4000 * 6 + 320);
+      kay_quote(['pickup' => 'tulum-town', 'divers' => 6] + $base)['total_mxn'], 3960 * 6 + 360);
 check('an unknown pickup is refused', kay_quote(['pickup' => 'helicopter'] + $base), null);
 check('a missing pickup is refused',  kay_quote(['product' => 'snorkel', 'option' => 0,
                                                  'divers' => 1, 'date' => '2099-12-01',
@@ -111,13 +109,13 @@ echo "\nMenu prices, with the free meeting point\n";
 // Every price on the menu, exactly as printed.
 // Kay's 2026 list, both currencies, exactly as he wrote them.
 $menu = [
-    ['discover-scuba', 1, 140, 2300], ['discover-scuba', 2, 200, 3200],
-    ['reef-cenote',    2, 200, 3200],
-    ['cenote-diving',  2, 200, 3200], ['cenote-diving',  3, 250, 4000],
-    ['advanced-ow',    5, 550, 8800],
-    ['open-water',     5, 600, 9600],
-    ['snorkel',        0, 125, 2000],
-    ['bull-sharks',    2, 250, 4000],
+    ['discover-scuba', 1, 140, 2520], ['discover-scuba', 2, 170, 3060],
+    ['reef-cenote',    2, 170, 3060],
+    ['cenote-diving',  2, 170, 3060], ['cenote-diving',  3, 220, 3960],
+    ['advanced-ow',    5, 550, 9900],
+    ['open-water',     5, 600, 10800],
+    ['snorkel',        0, 125, 2250],
+    ['bull-sharks',    2, 250, 4500],
 ];
 foreach ($menu as [$slug, $dives, $usd, $mxn]) {
     $r = kay_quote(['product' => $slug, 'option' => $dives, 'divers' => 1] + $base);
@@ -125,10 +123,20 @@ foreach ($menu as [$slug, $dives, $usd, $mxn]) {
     check("menu price $slug ($dives) in MXN", $r['total_mxn'], $mxn);
 }
 
+echo "\nThe bull sharks are cheaper per person from two divers\n";
+$shark = ['product' => 'bull-sharks', 'option' => 2] + $base;
+check('alone: $250',              kay_quote(['divers' => 1] + $shark)['total_usd'], 250);
+check('alone, in pesos',          kay_quote(['divers' => 1] + $shark)['total_mxn'], 4500);
+check('two divers: $220 each',    kay_quote(['divers' => 2] + $shark)['total_usd'], 440);
+check('two divers, in pesos',     kay_quote(['divers' => 2] + $shark)['total_mxn'], 3960 * 2);
+check('four divers: $220 each',   kay_quote(['divers' => 4] + $shark)['total_usd'], 880);
+check('the group rate is only the sharks\'',
+      kay_quote(['divers' => 2] + $base)['total_usd'], 440);
+
 // A hostile payload carrying its own total changes nothing.
 $tampered = kay_quote($base + ['total_usd' => 1, 'price' => 1, 'priceMxn' => 1, 'deposit_usd' => 0]);
-check('a client-supplied total is ignored',      $tampered['total_usd'], 750);
-check('nor can the peso price be sent from the browser', $tampered['total_mxn'], 12000);
+check('a client-supplied total is ignored',      $tampered['total_usd'], 660);
+check('nor can the peso price be sent from the browser', $tampered['total_mxn'], 11880);
 
 // Unknown product, or a size that product is not sold in, is refused.
 check('unknown product refused',  kay_quote(['product' => 'free-dive', 'option' => 2] + $base), null);
@@ -411,7 +419,7 @@ $row = [
     'name'              => 'Ana Ruiz',
     'email'             => 'ana@example.com',
     'locale'            => 'en',
-    // The real catalogue figures: 3 cenote dives x 3 divers (4,000 MXN / $250
+    // Catalogue figures as they stood when the row was written: 3 cenote dives x 3 divers (4,000 MXN / $250
     // each) plus the Tulum-town pickup, deposit at 30%.
     'total_usd_cents'   => 77000,
     'total_mxn_cents'   => 1232000,
@@ -670,12 +678,12 @@ check('the booking is created', $made['ok'], true);
 $manual = kay_booking_get($db, $made['id']);
 check('it is confirmed from the start',   $manual['status'], 'confirmed');
 check('and marked as entered by hand',    $manual['source'], 'manual');
-check('priced from the catalogue',        (int) $manual['total_mxn_cents'], (4000 * 2 + 320) * 100);
-check('in dollars too',                   (int) $manual['total_usd_cents'], (250 * 2 + 20) * 100);
+check('priced from the catalogue',        (int) $manual['total_mxn_cents'], (3960 * 2 + 360) * 100);
+check('in dollars too',                   (int) $manual['total_usd_cents'], (220 * 2 + 20) * 100);
 check('with no online deposit',           (int) $manual['deposit_mxn_cents'], 0);
 $money = kay_booking_money($manual);
 check('the cash deposit counts as received', $money['received'], 2000);
-check('and the rest is due',              $money['due'], 8320 - 2000);
+check('and the rest is due',              $money['due'], 8280 - 2000);
 check('it has a customer',                $manual['customer_id'] !== null, true);
 check('a missing name is refused',        kay_booking_create($db, ['item' => 'snorkel:0', 'date' => '2099-01-01', 'pickup' => 'meeting-point', 'name' => ''], null)['ok'], false);
 check('an unsold size is refused',        kay_booking_create($db, ['item' => 'snorkel:4', 'date' => '2099-01-01', 'pickup' => 'meeting-point', 'name' => 'Ana'], null)['ok'], false);
@@ -733,7 +741,7 @@ check('the date moved',               $row['dive_date'], '2099-12-05');
 check('and the old price was kept',   (int) $row['total_mxn_cents'], 111100);
 kay_booking_edit($db, $row, ['divers' => 3] + $form, $adminId);
 $row = kay_booking_get($db, $made['id']);
-check('one more diver re-quotes it',  (int) $row['total_mxn_cents'], (4000 * 3 + 320) * 100);
+check('one more diver re-quotes it',  (int) $row['total_mxn_cents'], (3960 * 3 + 360) * 100);
 check('and the change is in the history',
       str_contains((string) kay_notes_for($db, null, $made['id'])[0]['body'], 'buzos 2 → 3'), true);
 check('Kay may leave the cenotes blank',      $row['sites'], '');
@@ -768,7 +776,7 @@ check('the email is the one Kay typed, lower-cased', $customer['email'], $testEm
 check('the name typed in the admin is kept',          $customer['name'], 'Walk In');
 check('the latest certification wins',                $customer['certification'], 'Rescue / Divemaster');
 check('only bookings that went ahead count',          (int) $customer['bookings'], 2);
-check('and only they count as value',                 (int) $customer['value_mxn_cents'], (4000 * 3 + 320) * 100 + 400000);
+check('and only they count as value',                 (int) $customer['value_mxn_cents'], (3960 * 3 + 360) * 100 + 400000);
 check('the next dive is the earliest ahead',          $customer['next_dive'], '2099-07-01');
 check('a second sync changes nothing',                kay_crm_sync($db) >= 0 && (int) $db->query("SELECT COUNT(*) FROM customers WHERE email = '$testEmail'")->fetchColumn() === 1, true);
 $found = kay_customers_find($db, ['q' => substr($testEmail, 0, 10), 'segment' => 'repeat']);

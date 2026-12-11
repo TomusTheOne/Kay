@@ -51,7 +51,7 @@ export default async function ExperiencePage({ params }: Params) {
   const home = pathFor(locale);
   const path = `/${product}/`;
   const url = `${SHOP.domain}${pathFor(locale, path)}`;
-  const cheapest = Math.min(...p.options.map((o) => o.price));
+  const cheapest = Math.min(...p.options.map((o) => o.groupPrice ?? o.price));
   const dearest = Math.max(...p.options.map((o) => o.price));
   const included = [...ALWAYS_INCLUDED, ...(p.extraIncludes ?? [])];
   const guideSlugs = new Set(CENOTES.map((c) => c.slug));

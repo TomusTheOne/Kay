@@ -55,6 +55,7 @@
     "dive": "plongée",
     "dives": "plongées",
     "perDiver": "par personne",
+    "groupEach": "À 2 ou plus, chacun",
     "depth": "Prof. max.",
     "time": "Temps de plongée",
     "where": "Où",
@@ -157,7 +158,7 @@
     "items": {
       "cenote-diving": {
         "title": "Plongée en cenote à Tulum — tarifs et prérequis | Kay Diving",
-        "description": "Plongée guidée dans les cenotes de Tulum : deux ou trois plongées, équipement, entrées et transport sur les sites compris. Dès 200 $ US. Open Water exigé.",
+        "description": "Plongée guidée dans les cenotes de Tulum : deux ou trois plongées, équipement, entrées et transport sur les sites compris. Dès 170 $ US. Open Water exigé.",
         "h1": "Plongée en cenote à Tulum",
         "lede": "Deux ou trois plongées dans les cavernes noyées de la Riviera Maya, avec un guide qui les connaît une par une. Les cenotes de la journée, vous les choisissez avec nous.",
         "who": "Cette sortie s'adresse aux plongeurs certifiés. Avec un Open Water, vous plongez les cenotes qui restent dans les dix-huit mètres, c'est-à-dire la plupart, et les plus beaux pour la lumière. Angelita et El Pit se plongent à trente mètres : ceux-là demandent un Advanced Open Water ou un Deep Diver — ce n'est pas notre règle, c'est la profondeur. Si vous n'avez jamais plongé, ce n'est pas encore pour vous : commencez par le Discover Scuba, qui existe précisément pour ça. Nous plongeons quatre plongeurs par guide au maximum, et la proportion ne se négocie pas : plus de monde, plus de guides — un groupe de huit part ensemble, avec deux.",
@@ -195,7 +196,7 @@
           },
           {
             "q": "Combien ça coûte ?",
-            "a": "Deux plongées 200 $ US par personne, trois plongées 250 $ US. Équipement, entrée des cenotes, transport entre les sites et collations compris ; la prise en charge à l'hôtel s'ajoute à part."
+            "a": "Deux plongées 170 $ US par personne, trois plongées 220 $ US. Équipement, entrée des cenotes, transport entre les sites et collations compris ; la prise en charge à l'hôtel s'ajoute à part."
           }
         ]
       },
@@ -276,7 +277,7 @@
           },
           {
             "q": "Combien ça coûte ?",
-            "a": "Une plongée 140 $ US par personne, deux plongées 200 $ US. Matériel, entrée du cenote, transport sur le site et collations compris."
+            "a": "Une plongée 140 $ US par personne, deux plongées 170 $ US. Matériel, entrée du cenote, transport sur le site et collations compris."
           },
           {
             "q": "Et si je veux me certifier ensuite ?",
@@ -286,7 +287,7 @@
       },
       "reef-cenote": {
         "title": "Récif et cenote dans la même journée, à Tulum | Kay Diving",
-        "description": "Deux plongées en une journée : le récif de Tankah en eau salée et Casa Cenote en eau douce. Matériel, entrées et transferts compris. 200 $ US. Open Water.",
+        "description": "Deux plongées en une journée : le récif de Tankah en eau salée et Casa Cenote en eau douce. Matériel, entrées et transferts compris. 170 $ US. Open Water.",
         "h1": "Récif et cenote dans la même journée",
         "lede": "Les deux moitiés de ce qui rend cette côte unique, dans la même matinée : le récif au large de Tankah et l'eau douce de Casa Cenote.",
         "who": "Pour les plongeurs Open Water qui n'ont qu'une journée et préfèrent ne pas choisir. C'est aussi la meilleure façon de comprendre pourquoi on vient plonger ici : en quelques kilomètres, l'eau, la lumière, la vie et la sensation changent entièrement. Dans les cenotes nous plongeons quatre plongeurs par guide au maximum, et la proportion ne se négocie pas : plus de monde, plus de guides.",
@@ -312,7 +313,7 @@
           },
           {
             "q": "Que comprend la sortie ?",
-            "a": "Les deux plongées, le matériel, l'entrée du cenote, le transport entre les sites et les collations. 200 $ US par personne."
+            "a": "Les deux plongées, le matériel, l'entrée du cenote, le transport entre les sites et les collations. 170 $ US par personne."
           },
           {
             "q": "Y a-t-il du courant sur le récif ?",
@@ -367,7 +368,7 @@
       },
       "bull-sharks": {
         "title": "Plongée avec les requins-bouledogues à Playa del Carmen | Kay Diving",
-        "description": "Deux plongées depuis le bateau avec les requins-bouledogues au large de Playa del Carmen, de novembre à mars. Départ de Tulum. 250 $ US. Advanced exigé.",
+        "description": "Deux plongées depuis le bateau avec les requins-bouledogues au large de Playa del Carmen, de novembre à mars. Départ de Tulum. 250 $ US, ou 220 $ par personne à partir de 2 plongeurs. Advanced exigé.",
         "h1": "Plongée avec les requins-bouledogues",
         "lede": "Chaque hiver, les femelles requins-bouledogues remontent vers la côte au large de Playa del Carmen. Nous faisons les quarante-cinq minutes de route et nous allons les voir.",
         "who": "Pour les plongeurs Advanced Open Water ou équivalent, sans exception — c'est de la plongée depuis un bateau, en pleine eau, avec de grands animaux. Si vous avez l'Open Water et que vous voulez faire cela, le chemin passe d'abord par l'Advanced.",
@@ -397,7 +398,7 @@
           },
           {
             "q": "Que comprend la sortie ?",
-            "a": "Les deux plongées, le matériel, le transport depuis Tulum et les collations. 250 $ US par personne."
+            "a": "Les deux plongées, le matériel, le transport depuis Tulum et les collations. 250 $ US seul ; à partir de 2 plongeurs, 220 $ US par personne."
           }
         ]
       },

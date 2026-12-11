@@ -147,6 +147,7 @@ export interface Dictionary {
   products: {
     tag: string; h2: string; intro: string;
     from: string; dive: string; dives: string; perDiver: string;
+    /** price row for 2+ divers, e.g. "2 or more, each" */ groupEach: string;
     depth: string; time: string; where: string; needs: string; halfDay: string;
     sitesTag: string;
     /** Months a seasonal product runs, keyed by product slug. */
