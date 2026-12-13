@@ -14,8 +14,29 @@ export interface Option {
   dives: number;
   /** USD, what the page shows */
   price: number;
-  /** MXN, what Mercado Pago charges — Kay's own figure, not a conversion */
+  /** MXN, what Mercado Pago charges: the dollar price at Kay's rate of 18 */
   priceMxn: number;
+  /**
+   * Per-person price, USD, once a booking has two divers or more. Set only
+   * where Kay sells cheaper to a group (the bull sharks: $250 alone, $220
+   * each from two). Read through unitPrice(), never directly.
+   */
+  groupPrice?: number;
+  /** MXN beside groupPrice */
+  groupPriceMxn?: number;
+}
+
+/** From this many divers, an option's groupPrice applies to every one. */
+export const GROUP_MIN_DIVERS = 2;
+
+/**
+ * What one diver pays for this option in a booking of `divers` people.
+ * php/lib/pricing.php applies the same rule, so the slate and the charge agree.
+ */
+export function unitPrice(o: Option, divers: number): { usd: number; mxn: number } {
+  return divers >= GROUP_MIN_DIVERS && o.groupPrice != null && o.groupPriceMxn != null
+    ? { usd: o.groupPrice, mxn: o.groupPriceMxn }
+    : { usd: o.price, mxn: o.priceMxn };
 }
 
 /** Months a product is sold in. Wraps the year end when fromMonth > toMonth. */
@@ -56,7 +77,7 @@ export interface Pickup {
   slug: string;
   /** USD, per booking — it is one van, not one seat */
   price: number;
-  /** MXN, Kay's rate of 16 applied to the dollar figure he quoted */
+  /** MXN, Kay's rate of 18 applied to the dollar figure he quoted */
   priceMxn: number;
   /** outside town Kay can only do the drive back */
   returnOnly: boolean;
@@ -75,7 +96,7 @@ export const ALWAYS_INCLUDED = data.alwaysIncluded as string[];
  * The home page's gallery tiles: a photograph slot, or a video in
  * public/assets/video/ (with a .webp poster of the same name).
  */
-export const GALLERY = data.gallery as { photo?: string; video?: string; tall: boolean }[];
+export const GALLERY = data.gallery as { photo?: string; video?: string; tall: boolean; width?: number; height?: number }[];
 export const PICKUPS = data.pickups as Pickup[];
 export const SCHEDULES = data.schedules as Schedule[];
 export const SCHEDULE_LIMITS = data.scheduleLimits as {

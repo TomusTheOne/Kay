@@ -302,6 +302,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                           <b>${o.price}</b>
                         </li>
                       ))}
+                      {p.options.filter((o) => o.groupPrice != null).map((o) => (
+                        <li key={`${o.dives}-group`}>
+                          <span>{t.products.groupEach}</span>
+                          <b>${o.groupPrice}</b>
+                        </li>
+                      ))}
                       <li className="prices__note"><span>{t.products.perDiver}</span></li>
                     </ul>
 
@@ -428,7 +434,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <figure className="gal__t" key={key}>
                   {g.video
                     ? <GalleryVideo src={`/assets/video/${g.video}.mp4`} poster={`/assets/video/${g.video}.webp`}
-                                    label={t.gallery.captions[key]} play={t.gallery.play} pause={t.gallery.pause} />
+                                    label={t.gallery.captions[key]} play={t.gallery.play} pause={t.gallery.pause}
+                                    width={g.width} height={g.height} />
                     : <Plate photo={g.photo!} art="cenote-shaft" alt={t.gallery.captions[key]} />}
                   <figcaption>{t.gallery.captions[key]}</figcaption>
                 </figure>

@@ -149,6 +149,22 @@ function kay_sites_label(string $stored): string
     ));
 }
 
+/** From this many divers, an option's groupPrice applies to every one. */
+const KAY_GROUP_MIN_DIVERS = 2;
+
+/**
+ * What one diver pays for this option in a booking of $divers people.
+ *
+ * @return array{0: int, 1: int} USD, MXN
+ */
+function kay_unit_price(array $option, int $divers): array
+{
+    if ($divers >= KAY_GROUP_MIN_DIVERS && isset($option['groupPrice'], $option['groupPriceMxn'])) {
+        return [(int) $option['groupPrice'], (int) $option['groupPriceMxn']];
+    }
+    return [(int) $option['price'], (int) $option['priceMxn']];
+}
+
 /**
  * @return array{product:array,option:array,pickup:array,divers:int,total_usd:int,deposit_usd:int}|null
  */
@@ -187,13 +203,17 @@ function kay_quote(array $input): ?array
         return null;
     }
 
-    $total    = $option['price'] * $divers + $pickup['price'];
-    // Mercado Pago settles in pesos, and Kay quotes in pesos. Charging a
-    // converted dollar figure would have billed 3500 MXN for a dive he sells
-    // at 3200 — his rate is 16, not the 17.5 that was configured. The peso
-    // price is carried in the catalogue beside the dollar one and charged as
-    // it stands, so no rate sits between his price list and the card.
-    $totalMxn = $option['priceMxn'] * $divers + $pickup['priceMxn'];
+    // Some options are cheaper per person from two divers (the bull sharks:
+    // $250 alone, $220 each in a group). Same rule as unitPrice() in
+    // content/products.ts, so the slate and the charge agree.
+    [$unitUsd, $unitMxn] = kay_unit_price($option, $divers);
+
+    $total    = $unitUsd * $divers + $pickup['price'];
+    // Mercado Pago settles in pesos, and Kay quotes in pesos. The peso price
+    // is carried in the catalogue beside the dollar one (Kay's rate, 18 to the
+    // dollar since December 2026) and charged as it stands, so no rate held
+    // anywhere else sits between his price list and the card.
+    $totalMxn = $unitMxn * $divers + $pickup['priceMxn'];
     $rate     = kay_deposit_rate();
 
     // A diver may settle the whole thing now instead of leaving a deposit.

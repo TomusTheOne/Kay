@@ -63,6 +63,9 @@ SLOTS = {
     "cenote-tak-be-luum": ("cenote-tak-be-luum", 1200, 800, 0.55, 0.55),
     "cenote-nicte-ha":    ("cenote-nicte-ha",    1200, 800, 0.50, 0.50),
     "cenote-nohoch-nah-chich": ("cenote-nohoch-nah-chich", 1200, 800, 0.50, 0.58),
+    # A diver in sidemount lighting the pale rock of Dreamgate. The source
+    # arrived at 1280 px, so the slot stops short of that.
+    "cenote-dreamgate": ("cenote-dreamgate", 1200, 800, 0.45, 0.50),
     # Kay's latest dive at Dos Ojos, Barbie Line and Bat Cave, for the
     # cenote's own page. The sources arrived at 1280 px, so the slots stop
     # short of that rather than upscale.
@@ -72,6 +75,11 @@ SLOTS = {
     "dos-ojos-dive-4": ("dos-ojos-dive-4", 1200, 800, 0.55, 0.55),
     "dos-ojos-dive-5": ("dos-ojos-dive-5", 1200, 800, 0.55, 0.50),
     "dos-ojos-dive-6": ("dos-ojos-dive-6", 1200, 800, 0.45, 0.50),
+    # Three more from Kay, December 2026: a diver under the shafts of light,
+    # one beside a column, and two silhouettes framed by the cavern pillars.
+    "dos-ojos-dive-7": ("dos-ojos-dive-7", 1200, 800, 0.48, 0.45),
+    "dos-ojos-dive-8": ("dos-ojos-dive-8", 1200, 800, 0.40, 0.50),
+    "dos-ojos-dive-9": ("dos-ojos-dive-9", 1200, 800, 0.50, 0.50),
     # The gallery, carrying only photographs the page has not used above.
     # Five tiles is what the grid was drawn for: one tall on the left, four
     # filling the two columns beside it.
@@ -79,6 +87,10 @@ SLOTS = {
     # Shafts of daylight in Dos Ojos, from that same dive.
     "gallery-dos-ojos": ("dos-ojos-dive-1", 900, 600, 0.42, 0.50),
     "gallery-3":     ("cavern-posts",      900,  600, 0.50, 0.52),
+    # The pillars of Dos Ojos with two divers between them. Square-ish: it
+    # fills one column over two rows beside the wide video on a laptop, and
+    # a full-width row on a phone (object-fit crops the rest).
+    "gallery-dos-ojos-pillars": ("dos-ojos-dive-9", 1000, 1000, 0.55, 0.50),
     # Large, sur deux colonnes. As wide as the frame allows while the small
     # shark low on the left stays out: anchored top-right, stopping just above
     # its dorsal fin (row 840 of 1058).

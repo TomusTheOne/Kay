@@ -538,7 +538,7 @@ function kay_booking_fields(array $v, bool $withContact): string
 {
     $cat    = kay_catalogue();
     $item   = ($v['product'] ?? '') . ':' . ($v['option'] ?? '');
-    $prices = ['items' => [], 'pickups' => []];
+    $prices = ['items' => [], 'group' => [], 'pickups' => []];
 
     $out = '<div class="grid">';
     $out .= '<label class="field field--wide"><span>' . kay_th('Sortie') . '</span><select name="item" data-quote-item required>';
@@ -547,6 +547,10 @@ function kay_booking_fields(array $v, bool $withContact): string
         foreach ($p['options'] as $o) {
             $key = $p['slug'] . ':' . $o['dives'];
             $prices['items'][$key] = (int) $o['priceMxn'];
+            if (isset($o['groupPriceMxn'])) {
+                // Per person from two divers; admin.js applies it in the preview.
+                $prices['group'][$key] = (int) $o['groupPriceMxn'];
+            }
             $out .= '<option value="' . kay_h($key) . '"' . ($key === $item ? ' selected' : '') . '>'
                 . kay_h(kay_product_name($p['slug']) . ' — ' . kay_dives_text((int) $o['dives'])
                     . ' · ' . kay_t('{price} / pers.', ['{price}' => kay_mxn((int) $o['priceMxn'])]))
