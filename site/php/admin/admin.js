@@ -82,7 +82,12 @@
       const n = Math.max(1, Math.min(8, parseInt(divers && divers.value, 10) || 1));
       // Same rule as kay_unit_price(): a group price applies from two divers.
       const group = prices.group && prices.group[key];
-      const each = n >= 2 && group !== undefined ? group : prices.items[key];
+      // Same rule as kay_three_different(): three site selects, three different cenotes.
+      const picked = Array.from(form.querySelectorAll('select[name="sites[]"]'), (s) => s.value);
+      const different = prices.different && prices.different[key] !== undefined
+        && picked.length === 3 && picked.every(Boolean) && new Set(picked).size === 3;
+      const each = different ? prices.different[key]
+        : n >= 2 && group !== undefined ? group : prices.items[key];
       if (each === undefined) { out.textContent = ""; return; }
       const total = each * n + (prices.pickups[pickup && pickup.value] || 0);
       out.textContent = label + " " + fmt.format(total) + " MXN";

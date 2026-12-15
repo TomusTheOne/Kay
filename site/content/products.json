@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of truth for what Kay sells. Read by the TypeScript site AND by the PHP endpoints, so a price can never disagree between the page and the charge. Figures come from the 2026 menu PDF, corrected by Kay's own answers where the menu was wrong or silent.",
-  "contentUpdated": "2026-12-11",
+  "contentUpdated": "2026-12-15",
   "experiencePages": [
     "discover-scuba",
     "reef-cenote",
@@ -114,7 +114,11 @@
         {
           "dives": 3,
           "price": 220,
-          "priceMxn": 3960
+          "priceMxn": 3960,
+          "threeCenotes": {
+            "price": 270,
+            "priceMxn": 4860
+          }
         }
       ],
       "photo": "card-angelita",
@@ -283,15 +287,15 @@
     },
     {
       "slug": "tulum-town",
-      "price": 20,
+      "price": 0,
       "returnOnly": false,
-      "priceMxn": 360
+      "priceMxn": 0
     },
     {
       "slug": "outside-town",
-      "price": 10,
+      "price": 20,
       "returnOnly": true,
-      "priceMxn": 180
+      "priceMxn": 360
     }
   ],
   "schedules": [

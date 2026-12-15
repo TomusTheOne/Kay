@@ -117,10 +117,50 @@ function kay_sites_check(array $product, int $dives, mixed $given, bool $require
     }
     $base = (string) ($product['threeDiveBase'] ?? '');
     if ($dives === 3 && $base !== ''
-        && ($sites[0] !== $base || $sites[1] !== $base || $sites[2] === $base)) {
+        && ($sites[0] !== $base || $sites[1] !== $base || $sites[2] === $base)
+        // ...unless the product also sells three dives in three different
+        // cenotes, at that option's own price (see kay_three_different()).
+        && !(kay_option_three_cenotes($product, $dives) && count(array_unique($sites)) === 3)) {
         return [[], 'sites'];
     }
     return [$sites, null];
+}
+
+/** The 3-dive option's "three different cenotes" price, or null where it is not sold. */
+function kay_option_three_cenotes(array $product, int $dives): ?array
+{
+    foreach ($product['options'] as $option) {
+        if ($option['dives'] === $dives && isset($option['threeCenotes'])) {
+            return $option['threeCenotes'];
+        }
+    }
+    return null;
+}
+
+/**
+ * Whether these sites make a booking the "three different cenotes" option:
+ * three cenotes of the product, none twice. The price follows from the
+ * cenotes, so nothing else is stored and a re-quote reads the same thing.
+ * Accepts the list the form sends or the comma string the database holds.
+ */
+function kay_three_different(array $product, int $dives, mixed $sites): bool
+{
+    if (kay_option_three_cenotes($product, $dives) === null) {
+        return false;
+    }
+    if (is_string($sites)) {
+        $sites = $sites === '' ? [] : explode(',', $sites);
+    }
+    if (!is_array($sites) || count($sites) !== 3) {
+        return false;
+    }
+    $choices = kay_site_choices($product);
+    foreach ($sites as $site) {
+        if (!is_string($site) || !isset($choices[$site])) {
+            return false;
+        }
+    }
+    return count(array_unique($sites)) === 3;
 }
 
 /** "Dos Ojos ×2 · Angelita": the sites of a booking, in dive order. */
@@ -207,6 +247,12 @@ function kay_quote(array $input): ?array
     // $250 alone, $220 each in a group). Same rule as unitPrice() in
     // content/products.ts, so the slate and the charge agree.
     [$unitUsd, $unitMxn] = kay_unit_price($option, $divers);
+    // Three dives in three different cenotes is sold at its own price.
+    $different = kay_three_different($product, (int) $option['dives'], $input['sites'] ?? null);
+    if ($different) {
+        $unitUsd = (int) $option['threeCenotes']['price'];
+        $unitMxn = (int) $option['threeCenotes']['priceMxn'];
+    }
 
     $total    = $unitUsd * $divers + $pickup['price'];
     // Mercado Pago settles in pesos, and Kay quotes in pesos. The peso price
@@ -229,6 +275,7 @@ function kay_quote(array $input): ?array
         'option'      => $option,
         'pickup'      => $pickup,
         'divers'      => $divers,
+        'different'   => $different,
         'total_usd'   => $total,
         'total_mxn'   => $totalMxn,
         'deposit_usd' => (int) round($total * $rate),

@@ -93,12 +93,12 @@ foreach (['FULL', 'full ', 'todo', '1', 'true', ''] as $odd) {
 }
 echo "\nPickup is charged per booking, not per diver\n";
 check('meeting point is free',      kay_quote(['pickup' => 'meeting-point'] + $base)['total_usd'], 660);
-check('town pickup adds 20 once',   kay_quote(['pickup' => 'tulum-town'] + $base)['total_usd'], 680);
-check('return-only adds 10 once',   kay_quote(['pickup' => 'outside-town'] + $base)['total_usd'], 670);
+check('town pickup is free',          kay_quote(['pickup' => 'tulum-town'] + $base)['total_usd'], 660);
+check('return-only adds 20 once',   kay_quote(['pickup' => 'outside-town'] + $base)['total_usd'], 680);
 check('pickup does not scale with divers',
-      kay_quote(['pickup' => 'tulum-town', 'divers' => 6] + $base)['total_usd'], 220 * 6 + 20);
+      kay_quote(['pickup' => 'outside-town', 'divers' => 6] + $base)['total_usd'], 220 * 6 + 20);
 check('and not in pesos either',
-      kay_quote(['pickup' => 'tulum-town', 'divers' => 6] + $base)['total_mxn'], 3960 * 6 + 360);
+      kay_quote(['pickup' => 'outside-town', 'divers' => 6] + $base)['total_mxn'], 3960 * 6 + 360);
 check('an unknown pickup is refused', kay_quote(['pickup' => 'helicopter'] + $base), null);
 check('a missing pickup is refused',  kay_quote(['product' => 'snorkel', 'option' => 0,
                                                  'divers' => 1, 'date' => '2099-12-01',
@@ -132,6 +132,18 @@ check('two divers, in pesos',     kay_quote(['divers' => 2] + $shark)['total_mxn
 check('four divers: $220 each',   kay_quote(['divers' => 4] + $shark)['total_usd'], 880);
 check('the group rate is only the sharks\'',
       kay_quote(['divers' => 2] + $base)['total_usd'], 440);
+
+echo "\nThree dives in three different cenotes have their own price\n";
+$three = ['product' => 'cenote-diving', 'option' => 3, 'divers' => 1, 'pickup' => 'meeting-point'] + $base;
+check('Dos Ojos twice and one more: $220', kay_quote(['sites' => ['dos-ojos', 'dos-ojos', 'angelita']] + $three)['total_usd'], 220);
+check('three different cenotes: $270',     kay_quote(['sites' => ['car-wash', 'el-pit', 'angelita']] + $three)['total_usd'], 270);
+check('in pesos, at 18',                   kay_quote(['sites' => ['car-wash', 'el-pit', 'angelita']] + $three)['total_mxn'], 4860);
+check('read the same from the database',   kay_quote(['sites' => 'car-wash,el-pit,angelita'] + $three)['total_usd'], 270);
+check('no cenotes yet: the usual price',   kay_quote($three)['total_usd'], 220);
+check('a cenote it does not dive is not the option',
+      kay_quote(['sites' => ['gran-cenote', 'el-pit', 'angelita']] + $three)['total_usd'], 220);
+check('two dives in two cenotes stay $170',
+      kay_quote(['option' => 2, 'sites' => ['car-wash', 'el-pit']] + $three)['total_usd'], 170);
 
 // A hostile payload carrying its own total changes nothing.
 $tampered = kay_quote($base + ['total_usd' => 1, 'price' => 1, 'priceMxn' => 1, 'deposit_usd' => 0]);
@@ -214,7 +226,8 @@ check('none at all is refused',               $sitesFor(2, null), 'sites');
 // Gran Cenote is in the visitor list, never in the guide.
 check('a cenote it does not dive is refused', $sitesFor(2, ['gran-cenote', 'angelita']), 'sites');
 check('three dives: Dos Ojos twice, then one more', $sitesFor(3, ['dos-ojos', 'dos-ojos', 'angelita']), null);
-check('never three different cenotes',        $sitesFor(3, ['car-wash', 'el-pit', 'angelita']), 'sites');
+check('or three different cenotes, its own option', $sitesFor(3, ['car-wash', 'el-pit', 'angelita']), null);
+check('but not a cenote twice outside the rule', $sitesFor(3, ['car-wash', 'car-wash', 'angelita']), 'sites');
 check('nor Dos Ojos three times',             $sitesFor(3, ['dos-ojos', 'dos-ojos', 'dos-ojos']), 'sites');
 check('nor Dos Ojos last',                    $sitesFor(3, ['angelita', 'dos-ojos', 'dos-ojos']), 'sites');
 check('one dive at Casa Cenote needs no pick',
@@ -464,7 +477,7 @@ check('an old row falls back to dollars', str_contains($legacy['diver']['html'],
 
 // The pickup the diver paid for is the pickup the email names.
 check('the pickup is named',     str_contains($diver['html'], 'Anywhere in Tulum town'), true);
-check('its surcharge is shown',  str_contains($diver['html'], '+$20'), true);
+check('and that it costs nothing', str_contains($diver['html'], 'Included'), true);
 check('the departure is shown',  str_contains($diver['html'], '08:30 – 13:30'), true);
 check('the reference travels',   str_contains($diver['html'], $row['id']), true);
 check('the plain-text part is not empty', strlen($diver['text']) > 200, true);
@@ -678,12 +691,12 @@ check('the booking is created', $made['ok'], true);
 $manual = kay_booking_get($db, $made['id']);
 check('it is confirmed from the start',   $manual['status'], 'confirmed');
 check('and marked as entered by hand',    $manual['source'], 'manual');
-check('priced from the catalogue',        (int) $manual['total_mxn_cents'], (3960 * 2 + 360) * 100);
-check('in dollars too',                   (int) $manual['total_usd_cents'], (220 * 2 + 20) * 100);
+check('priced from the catalogue',        (int) $manual['total_mxn_cents'], (3960 * 2) * 100);
+check('in dollars too',                   (int) $manual['total_usd_cents'], (220 * 2) * 100);
 check('with no online deposit',           (int) $manual['deposit_mxn_cents'], 0);
 $money = kay_booking_money($manual);
 check('the cash deposit counts as received', $money['received'], 2000);
-check('and the rest is due',              $money['due'], 8280 - 2000);
+check('and the rest is due',              $money['due'], 7920 - 2000);
 check('it has a customer',                $manual['customer_id'] !== null, true);
 check('a missing name is refused',        kay_booking_create($db, ['item' => 'snorkel:0', 'date' => '2099-01-01', 'pickup' => 'meeting-point', 'name' => ''], null)['ok'], false);
 check('an unsold size is refused',        kay_booking_create($db, ['item' => 'snorkel:4', 'date' => '2099-01-01', 'pickup' => 'meeting-point', 'name' => 'Ana'], null)['ok'], false);
@@ -741,7 +754,7 @@ check('the date moved',               $row['dive_date'], '2099-12-05');
 check('and the old price was kept',   (int) $row['total_mxn_cents'], 111100);
 kay_booking_edit($db, $row, ['divers' => 3] + $form, $adminId);
 $row = kay_booking_get($db, $made['id']);
-check('one more diver re-quotes it',  (int) $row['total_mxn_cents'], (3960 * 3 + 360) * 100);
+check('one more diver re-quotes it',  (int) $row['total_mxn_cents'], (3960 * 3) * 100);
 check('and the change is in the history',
       str_contains((string) kay_notes_for($db, null, $made['id'])[0]['body'], 'buzos 2 → 3'), true);
 check('Kay may leave the cenotes blank',      $row['sites'], '');
@@ -751,8 +764,12 @@ $row = kay_booking_get($db, $made['id']);
 check('the cenotes are saved in order',       $row['sites'], 'dos-ojos,dos-ojos,angelita');
 check('and named in the history',
       str_contains((string) kay_notes_for($db, null, $made['id'])[0]['body'], 'Dos Ojos ×2 · Angelita'), true);
-check('three different cenotes are refused here too',
-      kay_booking_edit($db, $row, ['divers' => 3, 'sites' => ['car-wash', 'el-pit', 'angelita']] + $form, $adminId) !== null, true);
+check('three different cenotes are accepted here too',
+      kay_booking_edit($db, $row, ['divers' => 3, 'sites' => ['car-wash', 'el-pit', 'angelita']] + $form, $adminId), null);
+check('and re-priced at that option',
+      (int) kay_booking_get($db, $made['id'])['total_mxn_cents'], 4860 * 3 * 100);
+check('a cenote twice outside the rule is still refused',
+      kay_booking_edit($db, $row, ['divers' => 3, 'sites' => ['car-wash', 'car-wash', 'angelita']] + $form, $adminId) !== null, true);
 check('a new booking keeps its cenotes',
       kay_booking_get($db, kay_booking_create($db, ['item' => 'cenote-diving:2', 'date' => '2099-12-03', 'pickup' => 'meeting-point',
           'name' => 'Two Sites', 'email' => 'sites-' . bin2hex(random_bytes(3)) . '@example.test',
@@ -776,7 +793,9 @@ check('the email is the one Kay typed, lower-cased', $customer['email'], $testEm
 check('the name typed in the admin is kept',          $customer['name'], 'Walk In');
 check('the latest certification wins',                $customer['certification'], 'Rescue / Divemaster');
 check('only bookings that went ahead count',          (int) $customer['bookings'], 2);
-check('and only they count as value',                 (int) $customer['value_mxn_cents'], (3960 * 3 + 360) * 100 + 400000);
+// The walk-in, re-priced at three different cenotes for 3 divers, and the
+// early shark booking (one diver, 4,500 MXN).
+check('and only they count as value',                 (int) $customer['value_mxn_cents'], (4860 * 3 + 4500) * 100);
 check('the next dive is the earliest ahead',          $customer['next_dive'], '2099-07-01');
 check('a second sync changes nothing',                kay_crm_sync($db) >= 0 && (int) $db->query("SELECT COUNT(*) FROM customers WHERE email = '$testEmail'")->fetchColumn() === 1, true);
 $found = kay_customers_find($db, ['q' => substr($testEmail, 0, 10), 'segment' => 'repeat']);

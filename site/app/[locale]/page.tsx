@@ -148,14 +148,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             description: t.products.items[p.slug].text,
             ...(p.photo ? { image: `${SHOP.domain}/assets/photos/${p.photo}.webp` } : {}),
             brand: { "@id": `${SHOP.domain}/#business` },
-            offers: p.options.map((o) => ({
+            // The three-different-cenotes way of selling three dives is its own offer.
+            offers: p.options.flatMap((o) => [o, ...(o.threeCenotes
+              ? [{ ...o, price: o.threeCenotes.price, different: true }] : [])]).map((o) => ({
               "@type": "Offer", price: String(o.price), priceCurrency: "USD",
               ...(p.season ? { availabilityStarts: `--${String(p.season.fromMonth).padStart(2, "0")}-01` } : {}),
               availability: "https://schema.org/InStock",
               url: `${url}#book`,
               priceValidUntil,
               seller: { "@id": `${SHOP.domain}/#business` },
-              ...(o.dives ? { name: `${o.dives} ${o.dives === 1 ? t.products.dive : t.products.dives}` } : {}),
+              ...("different" in o ? { name: t.products.threeCenotes }
+                : o.dives ? { name: `${o.dives} ${o.dives === 1 ? t.products.dive : t.products.dives}` } : {}),
             })),
           },
         })),
@@ -300,6 +303,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                             ? `${o.dives} ${o.dives === 1 ? t.products.dive : t.products.dives}`
                             : t.products.halfDay}</span>
                           <b>${o.price}</b>
+                        </li>
+                      ))}
+                      {p.options.filter((o) => o.threeCenotes).map((o) => (
+                        <li key={`${o.dives}-different`}>
+                          <span>{t.products.threeCenotes}</span>
+                          <b>${o.threeCenotes!.price}</b>
                         </li>
                       ))}
                       {p.options.filter((o) => o.groupPrice != null).map((o) => (

@@ -400,6 +400,8 @@ function kay_booking_input(array $in): array
     $quote = kay_quote([
         'product' => $clean['product'], 'option' => $clean['option'],
         'divers'  => $clean['divers'],  'pickup' => $clean['pickup'],
+        // The cenotes decide between three dives and three different cenotes.
+        'sites'   => $in['sites'] ?? null,
     ]);
     if ($error === null && $quote === null) {
         $error = kay_t('Choisissez une sortie et un transport du catalogue.');
@@ -411,7 +413,7 @@ function kay_booking_input(array $in): array
     if ($quote !== null) {
         [$sites, $siteError] = kay_sites_check($quote['product'], (int) $quote['option']['dives'], $in['sites'] ?? null, false);
         if ($error === null && $siteError !== null) {
-            $error = kay_t('Un cenote par plongée ; à trois plongées, les deux premières à Dos Ojos et un autre cenote pour la troisième.');
+            $error = kay_t('Un cenote par plongée ; à trois plongées, les deux premières à Dos Ojos et un autre cenote pour la troisième, ou trois cenotes différents (au prix de cette option).');
         }
         $clean['sites'] = implode(',', $sites);
     }
@@ -491,6 +493,8 @@ function kay_booking_edit(PDO $db, array $row, array $in, ?int $authorId): ?stri
 
     $priced = $c['product'] !== $row['product']
         || $c['option'] !== (int) $row['dives']
+        // Moving to or from three different cenotes changes the price too.
+        || $quote['different'] !== kay_three_different($quote['product'], (int) $row['dives'], (string) ($row['sites'] ?? ''))
         || $c['divers'] !== (int) $row['divers']
         || $c['pickup'] !== $row['pickup'];
 
