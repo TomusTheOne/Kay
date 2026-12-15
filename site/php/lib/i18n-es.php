@@ -609,8 +609,8 @@ return [
     'Plongée {n}' => 'Inmersión {n}',
     'Seulement pour les sorties où le client choisit ses cenotes.'
         => 'Solo para las salidas en las que el cliente elige sus cenotes.',
-    'Un cenote par plongée ; à trois plongées, les deux premières à Dos Ojos et un autre cenote pour la troisième.'
-        => 'Un cenote por inmersión; con tres inmersiones, las dos primeras en Dos Ojos y otro cenote para la tercera.',
+    'Un cenote par plongée ; à trois plongées, les deux premières à Dos Ojos et un autre cenote pour la troisième, ou trois cenotes différents (au prix de cette option).'
+        => 'Un cenote por inmersión; con tres inmersiones, las dos primeras en Dos Ojos y otro cenote para la tercera, o tres cenotes distintos (al precio de esa opción).',
     // -------------------------------------------------- système : correos y
     // las llamadas de Mercado Pago, o por qué un buzo no recibió nada.
     'Système'    => 'Sistema',

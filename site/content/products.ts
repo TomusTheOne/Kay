@@ -24,6 +24,18 @@ export interface Option {
   groupPrice?: number;
   /** MXN beside groupPrice */
   groupPriceMxn?: number;
+  /**
+   * Sold a second way: each dive in a different cenote, at this price per
+   * person, instead of Kay's usual Dos Ojos ×2 plus one. Which of the two a
+   * booking is follows from its cenotes (see threeDifferent()), so nothing
+   * else has to be stored, and php/lib/pricing.php reads it the same way.
+   */
+  threeCenotes?: { price: number; priceMxn: number };
+}
+
+/** Three cenotes, none of them twice: the "three different cenotes" option. */
+export function threeDifferent(sites: string[]): boolean {
+  return sites.length === 3 && sites.every((s) => s !== "") && new Set(sites).size === 3;
 }
 
 /** From this many divers, an option's groupPrice applies to every one. */
@@ -33,7 +45,8 @@ export const GROUP_MIN_DIVERS = 2;
  * What one diver pays for this option in a booking of `divers` people.
  * php/lib/pricing.php applies the same rule, so the slate and the charge agree.
  */
-export function unitPrice(o: Option, divers: number): { usd: number; mxn: number } {
+export function unitPrice(o: Option, divers: number, different = false): { usd: number; mxn: number } {
+  if (different && o.threeCenotes) return { usd: o.threeCenotes.price, mxn: o.threeCenotes.priceMxn };
   return divers >= GROUP_MIN_DIVERS && o.groupPrice != null && o.groupPriceMxn != null
     ? { usd: o.groupPrice, mxn: o.groupPriceMxn }
     : { usd: o.price, mxn: o.priceMxn };

@@ -50,11 +50,12 @@
   "products": {
     "tag": "Ce qu'on propose",
     "h2": "Six façons<br>d'entrer dans l'eau.",
-    "intro": "Chaque tarif ci-dessous comprend déjà votre équipement, les entrées des cenotes, le transport entre les sites et les collations entre les plongées. La seule chose facturée à part, c'est la prise en charge à l'hôtel — voir Le rendez-vous.",
+    "intro": "Chaque tarif ci-dessous comprend déjà votre équipement, les entrées des cenotes, le transport entre les sites et les collations entre les plongées. Dans le village de Tulum, on passe vous prendre sans supplément ; seul le retour depuis l'extérieur du village ou la zone hôtelière est facturé à part — voir Le rendez-vous.",
     "from": "dès",
     "dive": "plongée",
     "dives": "plongées",
     "perDiver": "par personne",
+    "threeCenotes": "3 plongées dans 3 cenotes différents",
     "groupEach": "À 2 ou plus, chacun",
     "depth": "Prof. max.",
     "time": "Temps de plongée",
@@ -196,7 +197,7 @@
           },
           {
             "q": "Combien ça coûte ?",
-            "a": "Deux plongées 170 $ US par personne, trois plongées 220 $ US. Équipement, entrée des cenotes, transport entre les sites et collations compris ; la prise en charge à l'hôtel s'ajoute à part."
+            "a": "Deux plongées 170 $ US par personne, trois plongées 220 $ US (deux à Dos Ojos et une dans un autre cenote), ou 270 $ US pour trois plongées dans trois cenotes différents. Équipement, entrée des cenotes, transport entre les sites et collations compris ; dans le village de Tulum, on passe vous prendre sans supplément."
           }
         ]
       },
@@ -736,6 +737,7 @@
     "siteDive": "Plongée {n}",
     "sitePick": "Choisissez un cenote",
     "siteBase": "Avec trois plongées, les deux premières se font à Dos Ojos et vous choisissez le cenote de la troisième.",
+    "siteDifferent": "Choisissez un cenote différent pour chacune des trois plongées.",
     "siteDeep": "Advanced ou Deep",
     "rSites": "Sites",
     "errSites": "Choisissez un cenote pour chaque plongée.",
@@ -767,7 +769,7 @@
       },
       {
         "q": "Pouvez-vous venir me chercher à mon hôtel ?",
-        "a": "On se retrouve au Easy Chango Dive Center, à Tulum, sans supplément. Si vous logez dans le village de Tulum, on peut venir vous chercher et vous ramener pour 20 $ pour toute la réservation. Si vous êtes hors du village ou en zone hôtelière, on ne peut pas venir vous chercher, mais on peut vous ramener après pour 10 $."
+        "a": "On se retrouve au Easy Chango Dive Center, à Tulum, sans supplément. Si vous logez dans le village de Tulum, on vient vous chercher et on vous ramène sans supplément. Si vous êtes hors du village ou en zone hôtelière, on ne peut pas venir vous chercher, mais on peut vous ramener après pour 20 $ pour toute la réservation."
       },
       {
         "q": "À quelle heure partez-vous ?",
@@ -851,12 +853,12 @@
       "tulum-town": {
         "name": "N'importe où dans le village de Tulum",
         "text": "On passe vous prendre avant la sortie et on vous ramène après.",
-        "price": "+20 $"
+        "price": "Inclus"
       },
       "outside-town": {
         "name": "Hors du village ou zone hôtelière",
         "text": "On ne peut pas aller vous chercher jusque-là, mais on peut vous ramener après.",
-        "price": "+10 $ retour seul"
+        "price": "+20 $ retour seul"
       }
     },
     "timesTag": "Heures de départ",

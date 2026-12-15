@@ -50,11 +50,12 @@
   "products": {
     "tag": "What we run",
     "h2": "Six ways<br>into the water.",
-    "intro": "Every price below already includes your equipment, the cenote entrance fees, transport between the dive sites and snacks in between dives. Hotel pickup is the one thing quoted separately — see Getting there.",
+    "intro": "Every price below already includes your equipment, the cenote entrance fees, transport between the dive sites and snacks in between dives. Pickup anywhere in Tulum town is free; only the ride back from outside town or the hotel zone is charged separately — see Getting there.",
     "from": "from",
     "dive": "dive",
     "dives": "dives",
     "perDiver": "per diver",
+    "threeCenotes": "3 dives in 3 different cenotes",
     "groupEach": "2 or more, each",
     "depth": "Max depth",
     "time": "Dive time",
@@ -196,7 +197,7 @@
           },
           {
             "q": "What does it cost?",
-            "a": "Two dives $170 USD per person, three dives $220 USD. Equipment, cenote entrance, transport between sites and snacks are included; hotel pickup is added separately."
+            "a": "Two dives $170 USD per person, three dives $220 USD (two at Dos Ojos and one in another cenote), or $270 USD for three dives in three different cenotes. Equipment, cenote entrance, transport between sites and snacks are included; pickup in Tulum town is free."
           }
         ]
       },
@@ -736,6 +737,7 @@
     "siteDive": "Dive {n}",
     "sitePick": "Choose a cenote",
     "siteBase": "With three dives, the first two are at Dos Ojos and you choose the cenote for the third.",
+    "siteDifferent": "Choose a different cenote for each of the three dives.",
     "siteDeep": "Advanced or Deep",
     "rSites": "Sites",
     "errSites": "Choose a cenote for each dive.",
@@ -767,7 +769,7 @@
       },
       {
         "q": "Can you pick me up from my hotel?",
-        "a": "We meet at Easy Chango Dive Center in Tulum at no extra cost. If you are staying in Tulum town we can collect you and drop you back for $20 for the whole booking. If you are outside town or in the hotel zone we cannot collect you, but we can drive you back afterwards for $10."
+        "a": "We meet at Easy Chango Dive Center in Tulum at no extra cost. If you are staying in Tulum town we collect you and drop you back at no extra cost. If you are outside town or in the hotel zone we cannot collect you, but we can drive you back afterwards for $20 for the whole booking."
       },
       {
         "q": "What time do you start?",
@@ -851,12 +853,12 @@
       "tulum-town": {
         "name": "Anywhere in Tulum town",
         "text": "We collect you before the tour and drop you back after.",
-        "price": "+$20"
+        "price": "Included"
       },
       "outside-town": {
         "name": "Outside town or the hotel zone",
         "text": "We cannot collect you out there, but we can drive you back afterwards.",
-        "price": "+$10 return only"
+        "price": "+$20 return only"
       }
     },
     "timesTag": "Start times",

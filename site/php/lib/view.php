@@ -538,7 +538,7 @@ function kay_booking_fields(array $v, bool $withContact): string
 {
     $cat    = kay_catalogue();
     $item   = ($v['product'] ?? '') . ':' . ($v['option'] ?? '');
-    $prices = ['items' => [], 'group' => [], 'pickups' => []];
+    $prices = ['items' => [], 'group' => [], 'different' => [], 'pickups' => []];
 
     $out = '<div class="grid">';
     $out .= '<label class="field field--wide"><span>' . kay_th('Sortie') . '</span><select name="item" data-quote-item required>';
@@ -547,6 +547,11 @@ function kay_booking_fields(array $v, bool $withContact): string
         foreach ($p['options'] as $o) {
             $key = $p['slug'] . ':' . $o['dives'];
             $prices['items'][$key] = (int) $o['priceMxn'];
+            if (isset($o['threeCenotes'])) {
+                // Three dives in three different cenotes; admin.js applies it
+                // when the three site selects hold three different cenotes.
+                $prices['different'][$key] = (int) $o['threeCenotes']['priceMxn'];
+            }
             if (isset($o['groupPriceMxn'])) {
                 // Per person from two divers; admin.js applies it in the preview.
                 $prices['group'][$key] = (int) $o['groupPriceMxn'];
@@ -607,7 +612,7 @@ function kay_booking_fields(array $v, bool $withContact): string
             $out .= '</select>';
         }
         $out .= '</div><p class="small muted">' . kay_th('Seulement pour les sorties où le client choisit ses cenotes.') . ' '
-            . kay_th('Un cenote par plongée ; à trois plongées, les deux premières à Dos Ojos et un autre cenote pour la troisième.')
+            . kay_th('Un cenote par plongée ; à trois plongées, les deux premières à Dos Ojos et un autre cenote pour la troisième, ou trois cenotes différents (au prix de cette option).')
             . '</p></fieldset>';
     }
 

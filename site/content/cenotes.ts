@@ -134,13 +134,16 @@ export function siteChoices(product: Product): Cenote[] {
 /**
  * One slot per dive: a fixed cenote, or the cenotes to choose from. Kay's
  * rule: with three dives the first two are at the product's base (Dos Ojos)
- * and the third is one other cenote — never three different ones.
+ * and the third is one other cenote — unless the diver took the option of
+ * three different cenotes, sold at its own price (Option.threeCenotes).
  */
-export function siteSlots(product: Product, dives: number): ({ fixed: Cenote } | { choices: Cenote[] })[] {
+export function siteSlots(product: Product, dives: number, different = false): ({ fixed: Cenote } | { choices: Cenote[] })[] {
   const choices = siteChoices(product);
   if (choices.length === 0) return [];
   const base = choices.find((c) => c.slug === product.threeDiveBase);
-  if (dives === 3 && base) {
+  // "Three different cenotes": every dive chosen, none twice (the form
+  // greys out a cenote already picked for another dive).
+  if (dives === 3 && base && !different) {
     return [{ fixed: base }, { fixed: base }, { choices: choices.filter((c) => c !== base) }];
   }
   return Array.from({ length: dives }, () => ({ choices }));

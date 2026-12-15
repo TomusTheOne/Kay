@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { PRODUCTS, PICKUPS, SCHEDULES, DEPOSIT_RATE, unitPrice, type Product } from "@/content/products";
+import { PRODUCTS, PICKUPS, SCHEDULES, DEPOSIT_RATE, unitPrice, threeDifferent, type Product } from "@/content/products";
 import { siteSlots, sitesLabel } from "@/content/cenotes";
 import type { Dictionary } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
@@ -29,6 +29,8 @@ export default function Booking({
   const start = PRODUCTS.find((p) => p.slug === initial) ?? PRODUCTS[0];
   const [product, setProduct] = useState<Product>(start);
   const [dives, setDives] = useState<number>(start.options[0].dives);
+  // The "three different cenotes" way of selling three dives, where offered.
+  const [different, setDifferent] = useState(false);
   // The cenote picked for each dive, by position; "" until chosen.
   const [picked, setPicked] = useState<string[]>([]);
   const [date, setDate] = useState("");
@@ -48,9 +50,12 @@ export default function Booking({
   /* One slot per dive, for a dive with cenotes to choose from. Kay's rule
      lives in siteSlots(): with three dives the first two are at Dos Ojos and
      only the third is chosen. booking.php checks the same rule again. */
-  const slots = useMemo(() => siteSlots(product, option.dives), [product, option]);
+  const isDifferent = different && !!option.threeCenotes;
+  const slots = useMemo(() => siteSlots(product, option.dives, isDifferent), [product, option, isDifferent]);
   const sites = slots.map((s, i) => ("fixed" in s ? s.fixed.slug : picked[i] ?? ""));
-  const sitesMissing = sites.some((s) => s === "");
+  // With three different cenotes, a cenote twice is not that option: the
+  // server would price it as the usual one, so the form will not send it.
+  const sitesMissing = sites.some((s) => s === "") || (isDifferent && !threeDifferent(sites));
 
   /* A seasonal product refuses a date outside its months, and the endpoint
      refuses it again — but being told after the payment page has opened is
@@ -113,7 +118,7 @@ export default function Booking({
 
   // Pickup is per booking — one van, not one seat.
   // Per diver at the size of this booking: some options are cheaper from two divers.
-  const unit = useMemo(() => unitPrice(option, divers), [option, divers]);
+  const unit = useMemo(() => unitPrice(option, divers, isDifferent), [option, divers, isDifferent]);
   const total = useMemo(() => unit.usd * divers + pick.price, [unit, divers, pick]);
 
   /* Mercado Pago debits PESOS. Sending a diver to a checkout showing a number
@@ -135,11 +140,13 @@ export default function Booking({
   function choose(p: Product) {
     setProduct(p);
     setDives(p.options[0].dives);   // the old size may not exist on the new product
+    setDifferent(false);
     setPicked([]);                  // nor the cenotes
   }
 
-  function chooseDives(n: number) {
+  function chooseDives(n: number, diff = false) {
     setDives(n);
+    setDifferent(diff);
     setPicked([]);                  // two dives and three follow different rules
   }
 
@@ -241,13 +248,20 @@ export default function Booking({
             <div className="fgroup">
               <span className="flabel">{step("s2")}</span>
               <div className="pills" role="radiogroup" aria-label={t.s2}>
-                {product.options.map((o) => (
+                {product.options.flatMap((o) => [
                   <label className="pill" key={o.dives}>
-                    <input type="radio" name="option" checked={dives === o.dives}
+                    <input type="radio" name="option" checked={dives === o.dives && !isDifferent}
                            onChange={() => chooseDives(o.dives)} />
                     <span>{sizeLabel(o.dives)} · ${o.price}</span>
-                  </label>
-                ))}
+                  </label>,
+                  ...(o.threeCenotes ? [
+                    <label className="pill" key={`${o.dives}-different`}>
+                      <input type="radio" name="option" checked={dives === o.dives && isDifferent}
+                             onChange={() => chooseDives(o.dives, true)} />
+                      <span>{products.threeCenotes} · ${o.threeCenotes.price}</span>
+                    </label>,
+                  ] : []),
+                ])}
               </div>
             </div>
           )}
@@ -272,7 +286,8 @@ export default function Booking({
                                 })}>
                           <option value="" disabled>{t.sitePick}</option>
                           {s.choices.map((c) => (
-                            <option key={c.slug} value={c.slug}>
+                            <option key={c.slug} value={c.slug}
+                                    disabled={isDifferent && sites.some((x, j) => j !== i && x === c.slug)}>
                               {c.name}{c.level === "advanced" ? ` · ${t.siteDeep}` : ""}
                             </option>
                           ))}
@@ -283,6 +298,7 @@ export default function Booking({
                 })}
               </div>
               {slots.some((s) => "fixed" in s) && <p className="divesites__note">{t.siteBase}</p>}
+              {isDifferent && <p className="divesites__note">{t.siteDifferent}</p>}
             </div>
           )}
 
@@ -386,7 +402,7 @@ export default function Booking({
           </div>
           <div className="slate__rows">
             <Row k={t.rProduct} v={products.items[product.slug].name} sm />
-            <Row k={t.rOption}  v={sizeLabel(option.dives)} />
+            <Row k={t.rOption}  v={isDifferent ? products.threeCenotes : sizeLabel(option.dives)} />
             {slots.length > 0 && (
               <Row k={t.rSites} v={sitesMissing ? "—" : sitesLabel(sites)} sm />
             )}
