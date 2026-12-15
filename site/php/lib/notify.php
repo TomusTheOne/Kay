@@ -233,6 +233,13 @@ function kay_booking_emails(array $row): array
     $paidLine    = '$' . number_format($paidMxn) . ' MXN';
 
     $what = sprintf('%s · %s', $productName, kay_dives_label($dives, $c));
+    // A day of a multi-day booking: one email per day, each saying which.
+    $tripDays = (int) ($row['trip_days'] ?? 1);
+    $tripLine = $tripDays > 1
+        ? strtr((string) ($d['tripValue'] ?? 'Day {n} of {total}'),
+            ['{n}' => (string) (int) ($row['trip_day'] ?? 1), '{total}' => (string) $tripDays])
+        : '';
+    $tripFact = $tripLine === '' ? [] : [(string) ($d['tripLabel'] ?? 'Your booking') => kay_e($tripLine)];
     $who  = $divers . ' ' . ($divers === 1 ? $c['diver'] : $c['divers']);
 
     $swap = static fn(string $t, array $vars): string => strtr($t, $vars);
@@ -270,6 +277,7 @@ function kay_booking_emails(array $row): array
 
     $facts = [
         $d['whatLabel']   => kay_e($what),
+        ...$tripFact,
         ...($sites === '' ? [] : [$d['sitesLabel'] => kay_e($sites)]),
         $d['dateLabel']   => kay_e($date),
         $d['timeLabel']   => kay_e($slot),
@@ -324,6 +332,7 @@ function kay_booking_emails(array $row): array
         $swap($settled ? $d['ledeFull'] : $d['lede'], ['{date}' => $date]),
         '',
         $d['whatLabel'] . ': ' . $what,
+        ...($tripLine === '' ? [] : [($d['tripLabel'] ?? 'Your booking') . ': ' . $tripLine]),
         ...($sites === '' ? [] : [$d['sitesLabel'] . ': ' . $sites]),
         $d['dateLabel'] . ': ' . $date,
         $d['timeLabel'] . ': ' . $slot,
@@ -351,6 +360,7 @@ function kay_booking_emails(array $row): array
 
     $shopFacts = [
         $d['whatLabel']   => kay_e($what),
+        ...$tripFact,
         ...($sites === '' ? [] : [$d['sitesLabel'] => kay_e($sites)]),
         $d['dateLabel']   => kay_e($date),
         $d['timeLabel']   => kay_e($slot),

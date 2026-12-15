@@ -86,11 +86,10 @@ kay_mp_log_call($paymentId, $bookingId, 'settled', $next);
 // Only a cleared deposit earns a confirmation. A refund or a rejection is
 // Kay's conversation to have, not an automatic email.
 if ($next === 'paid') {
-    $row = kay_db()->prepare('SELECT * FROM bookings WHERE id = ?');
-    $row->execute([$bookingId]);
-    $booking = $row->fetch();
-    if (is_array($booking)) {
-        kay_notify_booking($booking);
+    // One confirmation per day: each is the diver's ticket for that date.
+    $days = kay_trip_rows(kay_db(), $bookingId);
+    foreach ($days as $i => $booking) {
+        kay_notify_booking($booking + ['trip_day' => $i + 1, 'trip_days' => count($days)]);
     }
 }
 

@@ -516,6 +516,15 @@ body.open .drawer{opacity:1;visibility:visible}
   .gal[data-count="7"] .gal__t:nth-child(7){grid-column:1/-1;grid-row:6}
 }
 
+/* ------------------------------------------------- Booking: several days */
+.dayhd{margin:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--turq)}
+.dayx{display:flex;flex-direction:column;gap:1.7rem;padding-top:1.4rem;border-top:1px solid var(--line-soft)}
+.dayx__hd{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.dayx__rm{background:none;border:0;padding:.3rem 0;cursor:pointer;color:var(--foam-52);font-size:.85rem;text-decoration:underline}
+.dayx__rm:hover,.dayx__rm:focus-visible{color:var(--foam)}
+.dayadd{padding-top:1.2rem;border-top:1px solid var(--line-soft)}
+.dayadd .btn{justify-self:start}
+
 /* ---------------------------------------------------------------- Booking */
 .slate-wrap{
   border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;

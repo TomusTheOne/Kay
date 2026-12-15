@@ -216,23 +216,63 @@ function kay_mp_log_call(string $paymentId, ?string $bookingId, string $outcome,
  */
 function kay_settle_payment(PDO $db, string $bookingId, string $next, string $paymentId): int
 {
+    // A multi-day booking is paid once for every day: the reference is the
+    // first day's id, and every day carries it in `trip`.
+    $where = kay_trip_ready($db) ? '(id = ? OR trip = ?)' : '(id = ? OR ? = \'\')';
     if ($next === 'paid') {
         $s = $db->prepare(
             "UPDATE bookings
                 SET status = 'paid', payment_id = ?, paid_at = NOW()
-              WHERE id = ? AND paid_at IS NULL AND status IN ('pending','confirmed','cancelled')"
+              WHERE $where AND paid_at IS NULL AND status IN ('pending','confirmed','cancelled')"
         );
-        $s->execute([$paymentId, $bookingId]);
+        $s->execute([$paymentId, $bookingId, $bookingId]);
         return $s->rowCount();
     }
 
     $s = $db->prepare(
         "UPDATE bookings
             SET status = ?, payment_id = ?, paid_at = NULL
-          WHERE id = ? AND status = 'pending'"
+          WHERE $where AND status = 'pending'"
     );
-    $s->execute([$next, $paymentId, $bookingId]);
+    $s->execute([$next, $paymentId, $bookingId, $bookingId]);
     return $s->rowCount();
+}
+
+/** Whether the database has the `trip` column yet (migration 12). */
+function kay_trip_ready(PDO $db): bool
+{
+    static $ready = null;
+    if ($ready === null) {
+        try {
+            $db->query('SELECT trip FROM bookings LIMIT 0');
+            $ready = true;
+        } catch (Throwable) {
+            $ready = false;
+        }
+    }
+    return $ready;
+}
+
+/**
+ * Every day of the booking this id belongs to, in date order: just that row
+ * for a single day.
+ *
+ * @return list<array<string,mixed>>
+ */
+function kay_trip_rows(PDO $db, string $bookingId): array
+{
+    if (kay_trip_ready($db)) {
+        $s = $db->prepare(
+            "SELECT * FROM bookings
+              WHERE id = ? OR (trip <> '' AND trip = (SELECT t.trip FROM (SELECT trip FROM bookings WHERE id = ?) t))
+              ORDER BY dive_date, created_at"
+        );
+        $s->execute([$bookingId, $bookingId]);
+    } else {
+        $s = $db->prepare('SELECT * FROM bookings WHERE id = ?');
+        $s->execute([$bookingId]);
+    }
+    return $s->fetchAll();
 }
 
 /**

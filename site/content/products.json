@@ -17,6 +17,11 @@
   ],
   "maxDepthM": 30,
   "depositRate": 0.3,
+  "multiDayDiscount": {
+    "minDiveDays": 2,
+    "usd": 20,
+    "mxn": 360
+  },
   "shop": {
     "lat": 20.2114,
     "lon": -87.4654,

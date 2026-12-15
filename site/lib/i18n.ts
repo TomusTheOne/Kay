@@ -149,6 +149,7 @@ export interface Dictionary {
     from: string; dive: string; dives: string; perDiver: string;
     /** price row for 2+ divers, e.g. "2 or more, each" */ groupEach: string;
     /** the three-dive option with every dive in a different cenote */ threeCenotes: string;
+    /** the multi-day discount, under a dive's prices */ multiDay: string;
     depth: string; time: string; where: string; needs: string; halfDay: string;
     sitesTag: string;
     /** Months a seasonal product runs, keyed by product slug. */

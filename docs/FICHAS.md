@@ -144,6 +144,8 @@ discusión con un cliente.
 | PADI Open Water | $600 |
 | PADI Advanced Open Water | $550 |
 
+**Varios días:** desde 2 días de buceo en la misma reservación, cada día de buceo cuesta $20 menos por persona (por ejemplo, cenotes 2 inmersiones $150, 3 inmersiones $200, 3 cenotes distintos $250). No aplica a cursos ni al snorkel.
+
 Incluido en todos: equipo completo, entrada a los cenotes, transporte a los
 sitios y snacks.
 
