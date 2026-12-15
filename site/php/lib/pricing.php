@@ -189,6 +189,26 @@ function kay_sites_label(string $stored): string
     ));
 }
 
+/** The multi-day discount per person per dive day. @return array{usd:int,mxn:int} */
+function kay_multi_day_discount(): array
+{
+    $d = kay_catalogue()['multiDayDiscount'] ?? [];
+    return ['usd' => (int) ($d['usd'] ?? 0), 'mxn' => (int) ($d['mxn'] ?? 0)];
+}
+
+/** Whether these product slugs, one per day, make a multi-day booking. */
+function kay_is_multi_day(array $slugs): bool
+{
+    $min  = (int) (kay_catalogue()['multiDayDiscount']['minDiveDays'] ?? 2);
+    $dive = 0;
+    foreach ($slugs as $slug) {
+        if ((kay_find_product((string) $slug)['kind'] ?? '') === 'dive') {
+            $dive++;
+        }
+    }
+    return $dive >= $min;
+}
+
 /** From this many divers, an option's groupPrice applies to every one. */
 const KAY_GROUP_MIN_DIVERS = 2;
 
@@ -247,12 +267,20 @@ function kay_quote(array $input): ?array
     // $250 alone, $220 each in a group). Same rule as unitPrice() in
     // content/products.ts, so the slate and the charge agree.
     [$unitUsd, $unitMxn] = kay_unit_price($option, $divers);
+    // Two days of diving or more in one booking: every dive day costs less
+    // per person. The caller says whether the booking is multi-day (it knows
+    // the other days); only dives are discounted.
+    $discount = !empty($input['multiDay']) && ($product['kind'] ?? '') === 'dive'
+        ? kay_multi_day_discount() : ['usd' => 0, 'mxn' => 0];
     // Three dives in three different cenotes is sold at its own price.
     $different = kay_three_different($product, (int) $option['dives'], $input['sites'] ?? null);
     if ($different) {
         $unitUsd = (int) $option['threeCenotes']['price'];
         $unitMxn = (int) $option['threeCenotes']['priceMxn'];
     }
+
+    $unitUsd -= $discount['usd'];
+    $unitMxn -= $discount['mxn'];
 
     $total    = $unitUsd * $divers + $pickup['price'];
     // Mercado Pago settles in pesos, and Kay quotes in pesos. The peso price
@@ -276,6 +304,7 @@ function kay_quote(array $input): ?array
         'pickup'      => $pickup,
         'divers'      => $divers,
         'different'   => $different,
+        'discount_usd' => $discount['usd'],
         'total_usd'   => $total,
         'total_mxn'   => $totalMxn,
         'deposit_usd' => (int) round($total * $rate),

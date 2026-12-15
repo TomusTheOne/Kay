@@ -402,6 +402,8 @@ function kay_booking_input(array $in): array
         'divers'  => $clean['divers'],  'pickup' => $clean['pickup'],
         // The cenotes decide between three dives and three different cenotes.
         'sites'   => $in['sites'] ?? null,
+        // A day of a multi-day booking keeps its discount (see kay_booking_edit).
+        'multiDay' => !empty($in['multiDay']),
     ]);
     if ($error === null && $quote === null) {
         $error = kay_t('Choisissez une sortie et un transport du catalogue.');
@@ -486,6 +488,15 @@ function kay_booking_create(PDO $db, array $in, ?int $authorId): array
  */
 function kay_booking_edit(PDO $db, array $row, array $in, ?int $authorId): ?string
 {
+    // A day of a multi-day booking is re-quoted with the discount as long as
+    // the booking, with this day as it will be, still has two dive days.
+    unset($in['multiDay']);
+    if ((string) ($row['trip'] ?? '') !== '') {
+        $product = kay_booking_input($in)['clean']['product'];
+        $others  = array_filter(kay_trip_rows($db, (string) $row['id']),
+            static fn(array $r): bool => $r['id'] !== $row['id'] && $r['status'] !== 'cancelled');
+        $in['multiDay'] = kay_is_multi_day([...array_column($others, 'product'), $product]);
+    }
     ['error' => $error, 'quote' => $quote, 'clean' => $c] = kay_booking_input($in);
     if ($error !== null) {
         return $error;

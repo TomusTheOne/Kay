@@ -318,6 +318,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                         </li>
                       ))}
                       <li className="prices__note"><span>{t.products.perDiver}</span></li>
+                      {p.kind === "dive" && <li className="prices__note"><span>{t.products.multiDay}</span></li>}
                     </ul>
 
                     {/* Only where this locale has the page. The link is the

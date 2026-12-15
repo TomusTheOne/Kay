@@ -607,6 +607,8 @@ return [
     'Sites'     => 'Sitios',
     'sites'     => 'sitios',
     'Plongée {n}' => 'Inmersión {n}',
+    'Plusieurs jours' => 'Varios días',
+    'Payés ensemble, avec la remise de plusieurs jours.' => 'Pagados juntos, con el descuento de varios días.',
     'Seulement pour les sorties où le client choisit ses cenotes.'
         => 'Solo para las salidas en las que el cliente elige sus cenotes.',
     'Un cenote par plongée ; à trois plongées, les deux premières à Dos Ojos et un autre cenote pour la troisième, ou trois cenotes différents (au prix de cette option).'

@@ -145,6 +145,31 @@ check('a cenote it does not dive is not the option',
 check('two dives in two cenotes stay $170',
       kay_quote(['option' => 2, 'sites' => ['car-wash', 'el-pit']] + $three)['total_usd'], 170);
 
+echo "\nTwo days of diving or more: $20 (360 MXN) less per person each dive day\n";
+check('two dive days are multi-day',        kay_is_multi_day(['cenote-diving', 'reef-cenote']), true);
+check('one is not',                          kay_is_multi_day(['cenote-diving']), false);
+check('a course does not count as a dive day', kay_is_multi_day(['cenote-diving', 'open-water']), false);
+check('the same dive twice counts',          kay_is_multi_day(['cenote-diving', 'cenote-diving']), true);
+$md = ['divers' => 1, 'pickup' => 'meeting-point', 'multiDay' => true] + $base;
+check('2 cenote dives: $150',      kay_quote(['product' => 'cenote-diving', 'option' => 2] + $md)['total_usd'], 150);
+check('...2,700 pesos',            kay_quote(['product' => 'cenote-diving', 'option' => 2] + $md)['total_mxn'], 2700);
+check('3 cenote dives: $200',      kay_quote(['product' => 'cenote-diving', 'option' => 3] + $md)['total_usd'], 200);
+check('...3,600 pesos',            kay_quote(['product' => 'cenote-diving', 'option' => 3] + $md)['total_mxn'], 3600);
+check('3 different cenotes: $250', kay_quote(['product' => 'cenote-diving', 'option' => 3,
+                                              'sites' => ['car-wash', 'el-pit', 'angelita']] + $md)['total_usd'], 250);
+check('...4,500 pesos',            kay_quote(['product' => 'cenote-diving', 'option' => 3,
+                                              'sites' => ['car-wash', 'el-pit', 'angelita']] + $md)['total_mxn'], 4500);
+check('every dive: reef & cenote $150', kay_quote(['product' => 'reef-cenote', 'option' => 2] + $md)['total_usd'], 150);
+check('discover scuba, one dive $120',  kay_quote(['product' => 'discover-scuba', 'option' => 1] + $md)['total_usd'], 120);
+check('bull sharks alone $230',         kay_quote(['product' => 'bull-sharks', 'option' => 2] + $md)['total_usd'], 230);
+check('bull sharks in a group $200 each',
+      kay_quote(['product' => 'bull-sharks', 'option' => 2, 'divers' => 2] + $md)['total_usd'], 400);
+check('per person: two divers save $40', kay_quote(['product' => 'cenote-diving', 'option' => 2, 'divers' => 2] + $md)['total_usd'], 300);
+check('pickup is not discounted',        kay_quote(['product' => 'cenote-diving', 'option' => 2, 'pickup' => 'outside-town'] + $md)['total_usd'], 170);
+check('nor a course',                    kay_quote(['product' => 'open-water', 'option' => 5] + $md)['total_usd'], 600);
+check('nor the snorkel tour',            kay_quote(['product' => 'snorkel', 'option' => 0] + $md)['total_usd'], 125);
+check('without it, the usual price',     kay_quote(['product' => 'cenote-diving', 'option' => 2, 'multiDay' => false] + $md)['total_usd'], 170);
+
 // A hostile payload carrying its own total changes nothing.
 $tampered = kay_quote($base + ['total_usd' => 1, 'price' => 1, 'priceMxn' => 1, 'deposit_usd' => 0]);
 check('a client-supplied total is ignored',      $tampered['total_usd'], 660);
@@ -288,6 +313,32 @@ check('a replayed rejection cannot un-pay it', $settle('cancelled'), 0);
 $row = $db->query("SELECT status, payment_id FROM bookings WHERE id = '$id'")->fetch();
 check('status is paid',       $row['status'], 'paid');
 check('payment id recorded',  $row['payment_id'], 'PAY-1');
+
+echo "\nSeveral days are paid together, by the first day's reference\n";
+$tripIds = ['aaaaaaaa-0000-4000-8000-000000000001', 'aaaaaaaa-0000-4000-8000-000000000002', 'aaaaaaaa-0000-4000-8000-000000000003'];
+$db->prepare('DELETE FROM bookings WHERE id IN (?,?,?)')->execute($tripIds);
+foreach ($tripIds as $n => $tid) {
+    $db->prepare(
+        "INSERT INTO bookings (id, product, dives, dive_date, divers, pickup, start_slot, name, email,
+                               total_usd_cents, total_mxn_cents, deposit_usd_cents, deposit_mxn_cents, status, trip)
+         VALUES (?, 'cenote-diving', 2, ?, 2, 'meeting-point', '0800', 'Trip', 'trip@example.com',
+                 30000, 540000, 9000, 162000, 'pending', ?)"
+    )->execute([$tid, '2099-12-0' . (3 - $n), $tripIds[0]]);
+}
+check('the trip column is there',          kay_trip_ready($db), true);
+check('every day of the booking is found, in date order',
+      array_column(kay_trip_rows($db, $tripIds[0]), 'id'), array_reverse($tripIds));
+check('from any of its days',              count(kay_trip_rows($db, $tripIds[2])), 3);
+check('one payment settles every day',     kay_settle_payment($db, $tripIds[0], 'paid', 'PAY-TRIP'), 3);
+check('and only once',                     kay_settle_payment($db, $tripIds[0], 'paid', 'PAY-TRIP'), 0);
+check('a single day is its own booking',   count(kay_trip_rows($db, $id)), 1);
+$tripMail = kay_booking_emails(['trip_day' => 2, 'trip_days' => 3, 'locale' => 'es'] + kay_trip_rows($db, $tripIds[0])[1]);
+check('each email says which day it is',   str_contains($tripMail['diver']['html'], 'Día 2 de 3'), true);
+check('and that the discount is in it',    str_contains($tripMail['diver']['text'], 'descuento por varios días incluido'), true);
+check('the shop sees it too',              str_contains($tripMail['shop']['html'], 'Día 2 de 3'), true);
+check('a single day says nothing of it',
+      str_contains(kay_booking_emails(kay_trip_rows($db, $id)[0])['diver']['html'], 'Day 1 of'), false);
+$db->prepare('DELETE FROM bookings WHERE id IN (?,?,?)')->execute($tripIds);
 
 echo "\nA payment that arrives after the booking left 'pending' is never lost\n";
 // A card refused, then a second card on the same checkout: the refusal moves
@@ -774,6 +825,31 @@ check('a new booking keeps its cenotes',
       kay_booking_get($db, kay_booking_create($db, ['item' => 'cenote-diving:2', 'date' => '2099-12-03', 'pickup' => 'meeting-point',
           'name' => 'Two Sites', 'email' => 'sites-' . bin2hex(random_bytes(3)) . '@example.test',
           'sites' => ['car-wash', 'el-pit']], null)['id'])['sites'], 'car-wash,el-pit');
+
+echo "\nA day of a multi-day booking keeps its discount when Kay edits it\n";
+$trip = ['bbbbbbbb-0000-4000-8000-000000000001', 'bbbbbbbb-0000-4000-8000-000000000002'];
+foreach ($trip as $n => $tid) {
+    $db->prepare(
+        "INSERT INTO bookings (id, product, dives, dive_date, divers, pickup, start_slot, name, email,
+                               total_usd_cents, total_mxn_cents, deposit_usd_cents, deposit_mxn_cents, status, trip)
+         VALUES (?, 'cenote-diving', 2, ?, 1, 'meeting-point', '0800', 'Two Days', 'twodays@example.test',
+                 15000, 270000, 4500, 81000, 'paid', ?)"
+    )->execute([$tid, '2099-12-1' . $n, $trip[0]]);
+}
+$tripForm = ['item' => 'cenote-diving:2', 'date' => '2099-12-10', 'slot' => '0800', 'slotNote' => '', 'divers' => 2,
+             'pickup' => 'meeting-point', 'cert' => 'Open Water', 'name' => 'Two Days', 'email' => 'twodays@example.test'];
+check('a second diver is added', kay_booking_edit($db, kay_booking_get($db, $trip[0]), $tripForm, $adminId), null);
+check('re-quoted at $150 each, not $170',
+      (int) kay_booking_get($db, $trip[0])['total_usd_cents'], 150 * 2 * 100);
+check('and 2,700 pesos each',
+      (int) kay_booking_get($db, $trip[0])['total_mxn_cents'], 2700 * 2 * 100);
+$db->prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?")->execute([$trip[1]]);
+check('with the other day cancelled, it is one day again',
+      kay_booking_edit($db, kay_booking_get($db, $trip[0]), ['divers' => 3] + $tripForm, $adminId), null);
+check('and priced as one',
+      (int) kay_booking_get($db, $trip[0])['total_usd_cents'], 170 * 3 * 100);
+$db->prepare('DELETE FROM crm_notes WHERE booking_id IN (?,?)')->execute($trip);
+$db->prepare('DELETE FROM bookings WHERE id IN (?,?)')->execute($trip);
 
 echo "\nEvery website booking finds its customer\n";
 $lead = kay_uuid();

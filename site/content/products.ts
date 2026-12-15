@@ -33,6 +33,26 @@ export interface Option {
   threeCenotes?: { price: number; priceMxn: number };
 }
 
+/**
+ * Two days of diving or more in one booking: every dive day costs less per
+ * person (USD and MXN). Dives only — a course or the snorkel tour neither
+ * counts as a day nor gets the discount. php/lib/pricing.php reads the same.
+ */
+export const MULTI_DAY = data.multiDayDiscount as { minDiveDays: number; usd: number; mxn: number };
+
+/** Whether these products, one per day, make a multi-day booking. */
+export function isMultiDay(days: Product[]): boolean {
+  return days.filter((p) => p.kind === "dive").length >= MULTI_DAY.minDiveDays;
+}
+
+/** One person's price for one day, with the multi-day discount where it applies. */
+export function dayPrice(product: Product, o: Option, divers: number, different: boolean, multiDay: boolean) {
+  const u = unitPrice(o, divers, different);
+  return multiDay && product.kind === "dive"
+    ? { usd: u.usd - MULTI_DAY.usd, mxn: u.mxn - MULTI_DAY.mxn }
+    : u;
+}
+
 /** Three cenotes, none of them twice: the "three different cenotes" option. */
 export function threeDifferent(sites: string[]): boolean {
   return sites.length === 3 && sites.every((s) => s !== "") && new Set(sites).size === 3;
