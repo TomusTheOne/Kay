@@ -51,8 +51,8 @@ export default async function ExperiencePage({ params }: Params) {
   const home = pathFor(locale);
   const path = `/${product}/`;
   const url = `${SHOP.domain}${pathFor(locale, path)}`;
-  const cheapest = Math.min(...p.options.map((o) => o.price));
-  const dearest = Math.max(...p.options.map((o) => o.price));
+  const cheapest = Math.min(...p.options.map((o) => o.groupPrice ?? o.price));
+  const dearest = Math.max(...p.options.map((o) => o.threeCenotes?.price ?? o.price));
   const included = [...ALWAYS_INCLUDED, ...(p.extraIncludes ?? [])];
   const guideSlugs = new Set(CENOTES.map((c) => c.slug));
 
@@ -74,9 +74,9 @@ export default async function ExperiencePage({ params }: Params) {
         name: copy.h1,
         description: copy.description,
         brand: { "@type": "Organization", name: "Kay Diving" },
-        offers: p.options.map((o) => ({
+        offers: p.options.flatMap((o) => [o.price, ...(o.threeCenotes ? [o.threeCenotes.price] : [])]).map((price) => ({
           "@type": "Offer",
-          price: o.price, priceCurrency: "USD", availability: "https://schema.org/InStock",
+          price, priceCurrency: "USD", availability: "https://schema.org/InStock",
           url, priceValidUntil,
         })),
       },

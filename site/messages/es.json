@@ -22,8 +22,8 @@
     "kicker": "Tulum · Quintana Roo · Riviera Maya",
     "l1": "Explora el",
     "l2": "inframundo maya.",
-    "lede": "Kay Diving es una empresa orgullosamente 100 % mexicana, con más de 10 años de experiencia en la zona. Guiamos inmersiones en cenotes y arrecife alrededor de Tulum — desde tu primera respiración bajo el agua hasta una certificación PADI. Nuestros guías no solo te llevan abajo: te cuentan la historia del lugar mientras estás dentro.",
-    "cta2": "Ver lo que hacemos",
+    "lede": "Kay Diving es una empresa orgullosamente 100 % mexicana, con más de 10 años de experiencia en la zona. Guiamos inmersiones en cenotes y arrecife alrededor de Tulum — desde tu primera respiración bajo el agua hasta una certificación PADI. No solo te llevamos abajo: compartimos contigo la historia del lugar mientras estás dentro.",
+    "cta2": "Menú de buceo",
     "alt": "Un buzo en silueta contra el resplandor turquesa de un cenote de Tulum, entre ramas desnudas que suben por el agua",
     "water": "AGUA",
     "viz": "VIS",
@@ -50,11 +50,14 @@
   "products": {
     "tag": "Lo que hacemos",
     "h2": "Seis formas<br>de entrar al agua.",
-    "intro": "Cada precio de abajo ya incluye tu equipo, las entradas a los cenotes, el transporte entre los sitios y snacks entre inmersiones. La única cosa que se cotiza aparte es el pickup en tu hotel — mira Cómo llegar.",
+    "intro": "Cada precio de abajo ya incluye tu equipo, las entradas a los cenotes, el transporte entre los sitios y snacks entre inmersiones. En el pueblo de Tulum pasamos por ti sin costo; solo el regreso desde fuera del pueblo o la zona hotelera se cobra aparte — mira Cómo llegar.",
     "from": "desde",
     "dive": "inmersión",
     "dives": "inmersiones",
     "perDiver": "por persona",
+    "threeCenotes": "3 inmersiones en 3 cenotes distintos",
+    "multiDay": "Desde 2 días de buceo: $20 menos por persona cada día",
+    "groupEach": "2 o más, c/u",
     "depth": "Prof. máx.",
     "time": "Tiempo de fondo",
     "where": "Dónde",
@@ -157,7 +160,7 @@
     "items": {
       "cenote-diving": {
         "title": "Buceo en cenotes en Tulum — precios y requisitos | Kay Diving",
-        "description": "Buceo guiado en los cenotes de Tulum: dos o tres inmersiones, equipo, entradas y transporte a los sitios incluidos. Desde $200 USD. Se requiere Open Water.",
+        "description": "Buceo guiado en los cenotes de Tulum: dos o tres inmersiones, equipo, entradas y transporte a los sitios incluidos. Desde $170 USD. Se requiere Open Water.",
         "h1": "Buceo en cenotes en Tulum",
         "lede": "Dos o tres inmersiones dentro de las cavernas inundadas de la Riviera Maya, con un guía que conoce cada una. Los cenotes del día los eliges con nosotros.",
         "who": "Esta salida es para buzos certificados. Con Open Water entras a los cenotes que se quedan dentro de los dieciocho metros, que son la mayoría y los más bonitos en cuanto a luz. Angelita y El Pit se bucean a treinta metros, y ésos piden Advanced Open Water o Deep Diver — no es una regla nuestra, es la profundidad. Si nunca has buceado, lo tuyo no es esto todavía: empieza por el Discover Scuba, que existe exactamente para eso. Vamos cuatro buzos por guía como máximo, y la proporción no se negocia: si son más, van más guías — un grupo de ocho se lleva junto, con dos.",
@@ -195,7 +198,7 @@
           },
           {
             "q": "¿Cuánto cuesta?",
-            "a": "Dos inmersiones $200 USD por persona, tres inmersiones $250 USD. Equipo, entrada a los cenotes, traslado entre sitios y snacks van incluidos; el transporte desde tu hotel se agrega aparte."
+            "a": "Dos inmersiones $170 USD por persona, tres inmersiones $220 USD (dos en Dos Ojos y una en otro cenote), o $270 USD por tres inmersiones en tres cenotes distintos. Equipo, entrada a los cenotes, traslado entre sitios y snacks van incluidos; en el pueblo de Tulum pasamos por ti sin costo."
           }
         ]
       },
@@ -276,7 +279,7 @@
           },
           {
             "q": "¿Cuánto cuesta?",
-            "a": "Una inmersión $140 USD por persona, dos inmersiones $200 USD. Equipo, entrada al cenote, traslado al sitio y snacks van incluidos."
+            "a": "Una inmersión $140 USD por persona, dos inmersiones $170 USD. Equipo, entrada al cenote, traslado al sitio y snacks van incluidos."
           },
           {
             "q": "¿Y si después quiero certificarme?",
@@ -286,7 +289,7 @@
       },
       "reef-cenote": {
         "title": "Arrecife y cenote en un día, en Tulum | Kay Diving",
-        "description": "Dos inmersiones en un día: el arrecife de Tankah en agua salada y Casa Cenote en agua dulce. Equipo, entradas y traslados incluidos. $200 USD. Open Water.",
+        "description": "Dos inmersiones en un día: el arrecife de Tankah en agua salada y Casa Cenote en agua dulce. Equipo, entradas y traslados incluidos. $170 USD. Open Water.",
         "h1": "Arrecife y cenote en un día",
         "lede": "Las dos mitades de lo que hace especial a esta costa, en la misma mañana: el arrecife frente a Tankah y el agua dulce de Casa Cenote.",
         "who": "Para buzos certificados Open Water que tienen un solo día y no quieren elegir entre las dos cosas. Es también la mejor manera de entender por qué la gente viene a bucear aquí: en pocos kilómetros cambian el agua, la luz, la vida y la sensación. En los cenotes vamos cuatro buzos por guía como máximo, y la proporción no se negocia: si son más, van más guías.",
@@ -312,7 +315,7 @@
           },
           {
             "q": "¿Qué incluye?",
-            "a": "Las dos inmersiones, el equipo, la entrada al cenote, el traslado entre los sitios y los snacks. $200 USD por persona."
+            "a": "Las dos inmersiones, el equipo, la entrada al cenote, el traslado entre los sitios y los snacks. $170 USD por persona."
           },
           {
             "q": "¿Hay corriente en el arrecife?",
@@ -367,7 +370,7 @@
       },
       "bull-sharks": {
         "title": "Buceo con tiburones toro en Playa del Carmen | Kay Diving",
-        "description": "Dos inmersiones desde barco con tiburones toro frente a Playa del Carmen, de noviembre a marzo. Salimos de Tulum. $250 USD. Advanced Open Water.",
+        "description": "Dos inmersiones desde barco con tiburones toro frente a Playa del Carmen, de noviembre a marzo. Salimos de Tulum. $250 USD, o $220 por persona desde 2 buzos. Advanced Open Water.",
         "h1": "Buceo con tiburones toro",
         "lede": "Cada invierno las hembras de tiburón toro llegan a la costa de Playa del Carmen. Manejamos los cuarenta y cinco minutos y nos metemos a verlas.",
         "who": "Para buzos con Advanced Open Water o equivalente, sin excepciones — es buceo desde barco, en mar abierto, con animales grandes. Si tienes el Open Water y quieres hacer esto, el camino es el Advanced primero.",
@@ -397,7 +400,7 @@
           },
           {
             "q": "¿Qué incluye?",
-            "a": "Las dos inmersiones, el equipo, el traslado desde Tulum y los snacks. $250 USD por persona."
+            "a": "Las dos inmersiones, el equipo, el traslado desde Tulum y los snacks. $250 USD si vienes solo; desde 2 buzos, $220 USD por persona."
           }
         ]
       },
@@ -488,7 +491,9 @@
       "gallery-1": "Bajando · un cenote de Tulum",
       "gallery-dos-ojos": "Luz en la caverna · Dos Ojos",
       "gallery-3": "Bajo la plataforma · Casa Cenote",
-      "gallery-bull-shark": "Tiburón toro frente a Playa del Carmen"
+      "gallery-bull-shark": "Tiburón toro frente a Playa del Carmen",
+      "gallery-dos-ojos-light": "Haces de luz · Dos Ojos",
+      "gallery-dos-ojos-pillars": "Entre las columnas · Dos Ojos"
     }
   },
   "reviews": {
@@ -708,7 +713,7 @@
     "rTotal": "Total",
     "rDeposit": "Anticipo ahora",
     "halfDayLabel": "Medio día",
-    "fine": "Equipo, entrada a los cenotes, transporte a los sitios y snacks incluidos. Precios por persona en USD; el pickup es por reservación. El anticipo se cobra en pesos mexicanos y el resto se liquida el mismo día. Si pagas el resto en dólares, se toma el tipo de cambio de ese día.",
+    "fine": "Equipo, entrada a los cenotes, transporte a los sitios y snacks incluidos. Precios por persona en USD; el pickup es por reservación y por día. El anticipo se cobra en pesos mexicanos y el resto se liquida el mismo día. Si pagas el resto en dólares, se toma el tipo de cambio de ese día.",
     "certNote": "El día del buceo muéstrale tu certificación a tu guía — la tarjeta o una copia en tu celular. Sin ella no podemos llevarte a bucear. Hasta 20 m: Open Water o equivalente. Más profundo: al menos Advanced Open Water o equivalente.",
     "mpDescription": "Anticipo del {percent}% — el resto se liquida el mismo día.",
     "mpDescriptionFull": "Pago completo — no queda nada por liquidar el día del buceo.",
@@ -730,9 +735,16 @@
     "outOfSeason": "Los tiburones toro solo están aquí {season}. Elige una fecha dentro de la temporada, o escríbenos y te decimos cuándo llegan.",
     "rSeason": "Temporada",
     "sSites": "03 — Dónde buceas",
+    "dayN": "Día {n}",
+    "removeDay": "Quitar este día",
+    "addDay": "+ Agregar otro día de buceo",
+    "addDayNote": "Desde {days} días de buceo en la misma reservación, cada día de buceo cuesta ${usd} menos por persona.",
+    "rDiscount": "Descuento por varios días",
+    "errDateTwice": "Cada día necesita una fecha distinta.",
     "siteDive": "Inmersión {n}",
     "sitePick": "Elige un cenote",
     "siteBase": "Con tres inmersiones, las dos primeras son en Dos Ojos y tú eliges el cenote de la tercera.",
+    "siteDifferent": "Elige un cenote distinto para cada una de las tres inmersiones.",
     "siteDeep": "Advanced o Deep",
     "rSites": "Sitios",
     "errSites": "Elige un cenote para cada inmersión.",
@@ -764,7 +776,7 @@
       },
       {
         "q": "¿Pueden pasar por mí a mi hotel?",
-        "a": "Nos vemos en Easy Chango Dive Center, en Andrómeda Oriente, Tulum Centro, sin costo extra. Kay Diving trabaja en línea y no tiene local propio: ése es el centro que nos surte los tanques, y es donde arranca el día. Si te quedas en el pueblo de Tulum podemos pasar por ti y regresarte por $20 por toda la reservación. Si estás fuera del pueblo o en la zona hotelera no podemos ir por ti, pero sí podemos regresarte después por $10."
+        "a": "Nos vemos en Easy Chango Dive Center, en Andrómeda Oriente, Tulum Centro, sin costo extra. Kay Diving trabaja en línea y no tiene local propio: ése es el centro que nos surte los tanques, y es donde arranca el día. Si te quedas en el pueblo de Tulum pasamos por ti y te regresamos sin costo extra. Si estás fuera del pueblo o en la zona hotelera no podemos ir por ti, pero sí podemos regresarte después por $20 por toda la reservación."
       },
       {
         "q": "¿A qué hora salen?",
@@ -848,12 +860,12 @@
       "tulum-town": {
         "name": "Cualquier punto del pueblo de Tulum",
         "text": "Pasamos por ti antes del tour y te dejamos de regreso después.",
-        "price": "+$20"
+        "price": "Incluido"
       },
       "outside-town": {
         "name": "Fuera del pueblo o en la zona hotelera",
         "text": "Hasta allá no podemos ir por ti, pero sí podemos regresarte después.",
-        "price": "+$10 solo regreso"
+        "price": "+$20 solo regreso"
       }
     },
     "timesTag": "Horarios de salida",
@@ -873,6 +885,8 @@
       "noCert": "No indicada"
     },
     "diver": {
+      "tripLabel": "Tu reservación",
+      "tripValue": "Día {n} de {total} · descuento por varios días incluido",
       "subject": "Tu buceo está reservado — {date}",
       "preheader": "Anticipo recibido. Abajo está todo para el día.",
       "kicker": "Reservación confirmada",
@@ -1048,7 +1062,8 @@
       "angelita": "Un buzo sobre la nube de sulfuro del Cenote Angelita, entre ramas muertas",
       "tak-be-luum": "Un buzo con la linterna encendida recorriendo una galería de roca clara en el Cenote Tak Be Luum",
       "nicte-ha": "El agua turquesa y cristalina del Cenote Nicte-Ha, cubierta de nenúfares, al pie de una pared de roca y selva",
-      "nohoch-nah-chich": "El agua turquesa del Cenote Nohoch Nah Chich bajo una bóveda de roca, con una escalera de madera que baja al agua"
+      "nohoch-nah-chich": "El agua turquesa del Cenote Nohoch Nah Chich bajo una bóveda de roca, con una escalera de madera que baja al agua",
+      "dreamgate": "Un buzo con dos tanques laterales iluminando con su linterna la roca clara de una galería del Cenote Dreamgate, junto a la línea guía"
     },
     "arts": {
       "cavern": "Buceo en caverna: estalactitas y estalagmitas enmarcando la salida azul a lo lejos. La luz del día nunca se pierde de vista.",
@@ -1465,7 +1480,10 @@
           "Una aleta azul en primer plano y la linterna de otro buzo detrás, en los pasajes oscuros de Dos Ojos",
           "Un buzo ilumina la roca clara con su linterna, con burbujas que suben, en Dos Ojos",
           "Un buzo junto a un gran bloque de roca blanca, al lado de la línea guía, en Dos Ojos",
-          "La linterna de un buzo entre estalactitas y columnas en la caverna de Dos Ojos"
+          "La linterna de un buzo entre estalactitas y columnas en la caverna de Dos Ojos",
+          "Un buzo flota frente a la cámara bajo los haces de luz que entran a la caverna de Dos Ojos",
+          "Un buzo junto a una gran columna de roca en Dos Ojos, con la luz del día al fondo",
+          "Dos buzos en silueta entre las columnas de la caverna de Dos Ojos, contra la luz azul de la entrada"
         ]
       }
     }

@@ -135,14 +135,16 @@ discusión con un cliente.
 | Servicio | Precio |
 |---|---|
 | Bautismo de buceo (1 inmersión) | $140 |
-| Bautismo de buceo (2 inmersiones) | $200 |
-| Buceo en cenotes (2 inmersiones) | $200 |
-| Buceo en cenotes (3 inmersiones) | $250 |
-| Arrecife y cenote (2 inmersiones) | $200 |
-| Tiburón toro (2 inmersiones, en temporada) | $250 |
+| Bautismo de buceo (2 inmersiones) | $170 |
+| Buceo en cenotes (2 inmersiones) | $170 |
+| Buceo en cenotes (3 inmersiones) | $220 |
+| Arrecife y cenote (2 inmersiones) | $170 |
+| Tiburón toro (2 inmersiones, en temporada) | $250 (1 persona) · $220 c/u (2 o más) |
 | Snorkel | $125 |
 | PADI Open Water | $600 |
 | PADI Advanced Open Water | $550 |
+
+**Varios días:** desde 2 días de buceo en la misma reservación, cada día de buceo cuesta $20 menos por persona (por ejemplo, cenotes 2 inmersiones $150, 3 inmersiones $200, 3 cenotes distintos $250). No aplica a cursos ni al snorkel.
 
 Incluido en todos: equipo completo, entrada a los cenotes, transporte a los
 sitios y snacks.

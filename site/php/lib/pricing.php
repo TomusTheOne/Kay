@@ -117,10 +117,50 @@ function kay_sites_check(array $product, int $dives, mixed $given, bool $require
     }
     $base = (string) ($product['threeDiveBase'] ?? '');
     if ($dives === 3 && $base !== ''
-        && ($sites[0] !== $base || $sites[1] !== $base || $sites[2] === $base)) {
+        && ($sites[0] !== $base || $sites[1] !== $base || $sites[2] === $base)
+        // ...unless the product also sells three dives in three different
+        // cenotes, at that option's own price (see kay_three_different()).
+        && !(kay_option_three_cenotes($product, $dives) && count(array_unique($sites)) === 3)) {
         return [[], 'sites'];
     }
     return [$sites, null];
+}
+
+/** The 3-dive option's "three different cenotes" price, or null where it is not sold. */
+function kay_option_three_cenotes(array $product, int $dives): ?array
+{
+    foreach ($product['options'] as $option) {
+        if ($option['dives'] === $dives && isset($option['threeCenotes'])) {
+            return $option['threeCenotes'];
+        }
+    }
+    return null;
+}
+
+/**
+ * Whether these sites make a booking the "three different cenotes" option:
+ * three cenotes of the product, none twice. The price follows from the
+ * cenotes, so nothing else is stored and a re-quote reads the same thing.
+ * Accepts the list the form sends or the comma string the database holds.
+ */
+function kay_three_different(array $product, int $dives, mixed $sites): bool
+{
+    if (kay_option_three_cenotes($product, $dives) === null) {
+        return false;
+    }
+    if (is_string($sites)) {
+        $sites = $sites === '' ? [] : explode(',', $sites);
+    }
+    if (!is_array($sites) || count($sites) !== 3) {
+        return false;
+    }
+    $choices = kay_site_choices($product);
+    foreach ($sites as $site) {
+        if (!is_string($site) || !isset($choices[$site])) {
+            return false;
+        }
+    }
+    return count(array_unique($sites)) === 3;
 }
 
 /** "Dos Ojos ×2 · Angelita": the sites of a booking, in dive order. */
@@ -147,6 +187,42 @@ function kay_sites_label(string $stored): string
         static fn(array $p): string => $p[1] > 1 ? $p[0] . ' ×' . $p[1] : $p[0],
         $parts
     ));
+}
+
+/** The multi-day discount per person per dive day. @return array{usd:int,mxn:int} */
+function kay_multi_day_discount(): array
+{
+    $d = kay_catalogue()['multiDayDiscount'] ?? [];
+    return ['usd' => (int) ($d['usd'] ?? 0), 'mxn' => (int) ($d['mxn'] ?? 0)];
+}
+
+/** Whether these product slugs, one per day, make a multi-day booking. */
+function kay_is_multi_day(array $slugs): bool
+{
+    $min  = (int) (kay_catalogue()['multiDayDiscount']['minDiveDays'] ?? 2);
+    $dive = 0;
+    foreach ($slugs as $slug) {
+        if ((kay_find_product((string) $slug)['kind'] ?? '') === 'dive') {
+            $dive++;
+        }
+    }
+    return $dive >= $min;
+}
+
+/** From this many divers, an option's groupPrice applies to every one. */
+const KAY_GROUP_MIN_DIVERS = 2;
+
+/**
+ * What one diver pays for this option in a booking of $divers people.
+ *
+ * @return array{0: int, 1: int} USD, MXN
+ */
+function kay_unit_price(array $option, int $divers): array
+{
+    if ($divers >= KAY_GROUP_MIN_DIVERS && isset($option['groupPrice'], $option['groupPriceMxn'])) {
+        return [(int) $option['groupPrice'], (int) $option['groupPriceMxn']];
+    }
+    return [(int) $option['price'], (int) $option['priceMxn']];
 }
 
 /**
@@ -187,13 +263,31 @@ function kay_quote(array $input): ?array
         return null;
     }
 
-    $total    = $option['price'] * $divers + $pickup['price'];
-    // Mercado Pago settles in pesos, and Kay quotes in pesos. Charging a
-    // converted dollar figure would have billed 3500 MXN for a dive he sells
-    // at 3200 — his rate is 16, not the 17.5 that was configured. The peso
-    // price is carried in the catalogue beside the dollar one and charged as
-    // it stands, so no rate sits between his price list and the card.
-    $totalMxn = $option['priceMxn'] * $divers + $pickup['priceMxn'];
+    // Some options are cheaper per person from two divers (the bull sharks:
+    // $250 alone, $220 each in a group). Same rule as unitPrice() in
+    // content/products.ts, so the slate and the charge agree.
+    [$unitUsd, $unitMxn] = kay_unit_price($option, $divers);
+    // Two days of diving or more in one booking: every dive day costs less
+    // per person. The caller says whether the booking is multi-day (it knows
+    // the other days); only dives are discounted.
+    $discount = !empty($input['multiDay']) && ($product['kind'] ?? '') === 'dive'
+        ? kay_multi_day_discount() : ['usd' => 0, 'mxn' => 0];
+    // Three dives in three different cenotes is sold at its own price.
+    $different = kay_three_different($product, (int) $option['dives'], $input['sites'] ?? null);
+    if ($different) {
+        $unitUsd = (int) $option['threeCenotes']['price'];
+        $unitMxn = (int) $option['threeCenotes']['priceMxn'];
+    }
+
+    $unitUsd -= $discount['usd'];
+    $unitMxn -= $discount['mxn'];
+
+    $total    = $unitUsd * $divers + $pickup['price'];
+    // Mercado Pago settles in pesos, and Kay quotes in pesos. The peso price
+    // is carried in the catalogue beside the dollar one (Kay's rate, 18 to the
+    // dollar since December 2026) and charged as it stands, so no rate held
+    // anywhere else sits between his price list and the card.
+    $totalMxn = $unitMxn * $divers + $pickup['priceMxn'];
     $rate     = kay_deposit_rate();
 
     // A diver may settle the whole thing now instead of leaving a deposit.
@@ -209,6 +303,8 @@ function kay_quote(array $input): ?array
         'option'      => $option,
         'pickup'      => $pickup,
         'divers'      => $divers,
+        'different'   => $different,
+        'discount_usd' => $discount['usd'],
         'total_usd'   => $total,
         'total_mxn'   => $totalMxn,
         'deposit_usd' => (int) round($total * $rate),

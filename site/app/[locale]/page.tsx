@@ -85,7 +85,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         inLanguage: locale,
         isPartOf: { "@id": `${SHOP.domain}/#website` },
         about: { "@id": `${SHOP.domain}/#business` },
-        primaryImageOfPage: `${SHOP.domain}/assets/og/${locale}.jpg`,
+        primaryImageOfPage: `${SHOP.domain}/assets/og/v2/${locale}.jpg`,
       },
       {
         "@type": "SportsActivityLocation",
@@ -99,7 +99,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         currenciesAccepted: "USD, MXN",
         paymentAccepted: "Cash, Credit Card",
         image: [
-          `${SHOP.domain}/assets/og/${locale}.jpg`,
+          `${SHOP.domain}/assets/og/v2/${locale}.jpg`,
           `${SHOP.domain}/assets/photos/hero.webp`,
         ],
         // Kay Diving has no shop a diver can walk into: the day starts at a
@@ -148,14 +148,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             description: t.products.items[p.slug].text,
             ...(p.photo ? { image: `${SHOP.domain}/assets/photos/${p.photo}.webp` } : {}),
             brand: { "@id": `${SHOP.domain}/#business` },
-            offers: p.options.map((o) => ({
+            // The three-different-cenotes way of selling three dives is its own offer.
+            offers: p.options.flatMap((o) => [o, ...(o.threeCenotes
+              ? [{ ...o, price: o.threeCenotes.price, different: true }] : [])]).map((o) => ({
               "@type": "Offer", price: String(o.price), priceCurrency: "USD",
               ...(p.season ? { availabilityStarts: `--${String(p.season.fromMonth).padStart(2, "0")}-01` } : {}),
               availability: "https://schema.org/InStock",
               url: `${url}#book`,
               priceValidUntil,
               seller: { "@id": `${SHOP.domain}/#business` },
-              ...(o.dives ? { name: `${o.dives} ${o.dives === 1 ? t.products.dive : t.products.dives}` } : {}),
+              ...("different" in o ? { name: t.products.threeCenotes }
+                : o.dives ? { name: `${o.dives} ${o.dives === 1 ? t.products.dive : t.products.dives}` } : {}),
             })),
           },
         })),
@@ -302,7 +305,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                           <b>${o.price}</b>
                         </li>
                       ))}
+                      {p.options.filter((o) => o.threeCenotes).map((o) => (
+                        <li key={`${o.dives}-different`}>
+                          <span>{t.products.threeCenotes}</span>
+                          <b>${o.threeCenotes!.price}</b>
+                        </li>
+                      ))}
+                      {p.options.filter((o) => o.groupPrice != null).map((o) => (
+                        <li key={`${o.dives}-group`}>
+                          <span>{t.products.groupEach}</span>
+                          <b>${o.groupPrice}</b>
+                        </li>
+                      ))}
                       <li className="prices__note"><span>{t.products.perDiver}</span></li>
+                      {p.kind === "dive" && <li className="prices__note"><span>{t.products.multiDay}</span></li>}
                     </ul>
 
                     {/* Only where this locale has the page. The link is the
@@ -443,7 +459,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <figure className="gal__t" key={key}>
                   {g.video
                     ? <GalleryVideo src={`/assets/video/${g.video}.mp4`} poster={`/assets/video/${g.video}.webp`}
-                                    label={t.gallery.captions[key]} play={t.gallery.play} pause={t.gallery.pause} />
+                                    label={t.gallery.captions[key]} play={t.gallery.play} pause={t.gallery.pause}
+                                    width={g.width} height={g.height} />
                     : <Plate photo={g.photo!} art="cenote-shaft" alt={t.gallery.captions[key]} />}
                   <figcaption>{t.gallery.captions[key]}</figcaption>
                 </figure>

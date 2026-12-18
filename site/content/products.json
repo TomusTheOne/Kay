@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of truth for what Kay sells. Read by the TypeScript site AND by the PHP endpoints, so a price can never disagree between the page and the charge. Figures come from the 2026 menu PDF, corrected by Kay's own answers where the menu was wrong or silent.",
-  "contentUpdated": "2026-09-24",
+  "contentUpdated": "2026-12-15",
   "experiencePages": [
     "discover-scuba",
     "reef-cenote",
@@ -17,6 +17,11 @@
   ],
   "maxDepthM": 30,
   "depositRate": 0.3,
+  "multiDayDiscount": {
+    "minDiveDays": 2,
+    "usd": 20,
+    "mxn": 360
+  },
   "shop": {
     "lat": 20.2114,
     "lon": -87.4654,
@@ -63,12 +68,12 @@
         {
           "dives": 1,
           "price": 140,
-          "priceMxn": 2300
+          "priceMxn": 2520
         },
         {
           "dives": 2,
-          "price": 200,
-          "priceMxn": 3200
+          "price": 170,
+          "priceMxn": 3060
         }
       ],
       "photo": "card-discover-roots",
@@ -89,8 +94,8 @@
       "options": [
         {
           "dives": 2,
-          "price": 200,
-          "priceMxn": 3200
+          "price": 170,
+          "priceMxn": 3060
         }
       ],
       "photo": "card-reef",
@@ -110,13 +115,17 @@
       "options": [
         {
           "dives": 2,
-          "price": 200,
-          "priceMxn": 3200
+          "price": 170,
+          "priceMxn": 3060
         },
         {
           "dives": 3,
-          "price": 250,
-          "priceMxn": 4000
+          "price": 220,
+          "priceMxn": 3960,
+          "threeCenotes": {
+            "price": 270,
+            "priceMxn": 4860
+          }
         }
       ],
       "photo": "card-angelita",
@@ -159,7 +168,7 @@
         {
           "dives": 5,
           "price": 600,
-          "priceMxn": 9600
+          "priceMxn": 10800
         }
       ],
       "photo": "card-openwater",
@@ -183,7 +192,7 @@
         {
           "dives": 5,
           "price": 550,
-          "priceMxn": 8800
+          "priceMxn": 9900
         }
       ],
       "photo": "card-advanced-ok",
@@ -207,7 +216,7 @@
         {
           "dives": 0,
           "price": 125,
-          "priceMxn": 2000
+          "priceMxn": 2250
         }
       ],
       "photo": "card-snorkel-top",
@@ -230,7 +239,9 @@
         {
           "dives": 2,
           "price": 250,
-          "priceMxn": 4000
+          "priceMxn": 4500,
+          "groupPrice": 220,
+          "groupPriceMxn": 3960
         }
       ],
       "photo": "card-sharks",
@@ -262,6 +273,16 @@
     {
       "photo": "gallery-bull-shark",
       "tall": false
+    },
+    {
+      "video": "gallery-dos-ojos-light",
+      "tall": false,
+      "width": 816,
+      "height": 432
+    },
+    {
+      "photo": "gallery-dos-ojos-pillars",
+      "tall": false
     }
   ],
   "pickups": [
@@ -273,15 +294,15 @@
     },
     {
       "slug": "tulum-town",
-      "price": 20,
+      "price": 0,
       "returnOnly": false,
-      "priceMxn": 320
+      "priceMxn": 0
     },
     {
       "slug": "outside-town",
-      "price": 10,
+      "price": 20,
       "returnOnly": true,
-      "priceMxn": 160
+      "priceMxn": 360
     }
   ],
   "schedules": [

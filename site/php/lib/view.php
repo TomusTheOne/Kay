@@ -322,7 +322,7 @@ function kay_page_start(string $title, string $current, ?array $admin): void
         . '<meta name="robots" content="noindex,nofollow">'
         . '<meta name="color-scheme" content="light dark">'
         . '<title>' . kay_h($title) . ' · Kay Diving admin</title>'
-        . '<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">'
+        . '<link rel="icon" href="/assets/brand/v2/favicon.svg" type="image/svg+xml">'
         . '<link rel="stylesheet" href="' . kay_h(kay_asset('admin.css')) . '">'
         . '<script src="' . kay_h(kay_asset('admin.js')) . '" defer></script>'
         . '</head><body' . ($admin === null ? ' class="is-bare"' : '') . '>';
@@ -330,7 +330,7 @@ function kay_page_start(string $title, string $current, ?array $admin): void
     if ($admin !== null) {
         echo '<a class="skip" href="#main">' . kay_th('Aller au contenu') . '</a>'
             . '<header class="side"><a class="brand" href="index.php">'
-            . '<img src="/assets/brand/icon.svg" alt="" width="34" height="32">'
+            . '<img src="/assets/brand/v2/icon.svg" alt="" width="34" height="34">'
             . '<span>Kay Diving<small>Admin</small></span></a>'
             . '<nav class="nav" aria-label="' . kay_th('Sections') . '">';
         foreach (KAY_NAV as $page => [$label, $short, $icon]) {
@@ -538,7 +538,7 @@ function kay_booking_fields(array $v, bool $withContact): string
 {
     $cat    = kay_catalogue();
     $item   = ($v['product'] ?? '') . ':' . ($v['option'] ?? '');
-    $prices = ['items' => [], 'pickups' => []];
+    $prices = ['items' => [], 'group' => [], 'different' => [], 'pickups' => []];
 
     $out = '<div class="grid">';
     $out .= '<label class="field field--wide"><span>' . kay_th('Sortie') . '</span><select name="item" data-quote-item required>';
@@ -547,6 +547,15 @@ function kay_booking_fields(array $v, bool $withContact): string
         foreach ($p['options'] as $o) {
             $key = $p['slug'] . ':' . $o['dives'];
             $prices['items'][$key] = (int) $o['priceMxn'];
+            if (isset($o['threeCenotes'])) {
+                // Three dives in three different cenotes; admin.js applies it
+                // when the three site selects hold three different cenotes.
+                $prices['different'][$key] = (int) $o['threeCenotes']['priceMxn'];
+            }
+            if (isset($o['groupPriceMxn'])) {
+                // Per person from two divers; admin.js applies it in the preview.
+                $prices['group'][$key] = (int) $o['groupPriceMxn'];
+            }
             $out .= '<option value="' . kay_h($key) . '"' . ($key === $item ? ' selected' : '') . '>'
                 . kay_h(kay_product_name($p['slug']) . ' — ' . kay_dives_text((int) $o['dives'])
                     . ' · ' . kay_t('{price} / pers.', ['{price}' => kay_mxn((int) $o['priceMxn'])]))
@@ -603,7 +612,7 @@ function kay_booking_fields(array $v, bool $withContact): string
             $out .= '</select>';
         }
         $out .= '</div><p class="small muted">' . kay_th('Seulement pour les sorties où le client choisit ses cenotes.') . ' '
-            . kay_th('Un cenote par plongée ; à trois plongées, les deux premières à Dos Ojos et un autre cenote pour la troisième.')
+            . kay_th('Un cenote par plongée ; à trois plongées, les deux premières à Dos Ojos et un autre cenote pour la troisième, ou trois cenotes différents (au prix de cette option).')
             . '</p></fieldset>';
     }
 

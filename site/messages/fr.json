@@ -22,8 +22,8 @@
     "kicker": "Tulum · Quintana Roo · Riviera Maya",
     "l1": "Explorez",
     "l2": "l'inframonde maya.",
-    "lede": "Kay Diving est une entreprise fièrement 100 % mexicaine, forte de plus de 10 ans d'expérience dans la région. Nous encadrons des plongées en cenote et sur le récif autour de Tulum — de la première respiration sous l'eau jusqu'à une certification PADI. Nos guides ne se contentent pas de vous emmener au fond : ils vous racontent l'histoire du lieu pendant que vous y êtes.",
-    "cta2": "Voir ce qu'on propose",
+    "lede": "Kay Diving est une entreprise fièrement 100 % mexicaine, forte de plus de 10 ans d'expérience dans la région. Nous encadrons des plongées en cenote et sur le récif autour de Tulum — de la première respiration sous l'eau jusqu'à une certification PADI. Nous ne nous contentons pas de vous emmener au fond : nous partageons avec vous l'histoire du lieu pendant que vous y êtes.",
+    "cta2": "Menu plongée",
     "alt": "Un plongeur en silhouette sur la lueur turquoise d'un cenote de Tulum, parmi des branches nues qui montent dans l'eau",
     "water": "EAU",
     "viz": "VISI",
@@ -50,11 +50,14 @@
   "products": {
     "tag": "Ce qu'on propose",
     "h2": "Six façons<br>d'entrer dans l'eau.",
-    "intro": "Chaque tarif ci-dessous comprend déjà votre équipement, les entrées des cenotes, le transport entre les sites et les collations entre les plongées. La seule chose facturée à part, c'est la prise en charge à l'hôtel — voir Le rendez-vous.",
+    "intro": "Chaque tarif ci-dessous comprend déjà votre équipement, les entrées des cenotes, le transport entre les sites et les collations entre les plongées. Dans le village de Tulum, on passe vous prendre sans supplément ; seul le retour depuis l'extérieur du village ou la zone hôtelière est facturé à part — voir Le rendez-vous.",
     "from": "dès",
     "dive": "plongée",
     "dives": "plongées",
     "perDiver": "par personne",
+    "threeCenotes": "3 plongées dans 3 cenotes différents",
+    "multiDay": "2 jours de plongée ou plus : 20 $ de moins par personne chaque jour",
+    "groupEach": "À 2 ou plus, chacun",
     "depth": "Prof. max.",
     "time": "Temps de plongée",
     "where": "Où",
@@ -157,7 +160,7 @@
     "items": {
       "cenote-diving": {
         "title": "Plongée en cenote à Tulum — tarifs et prérequis | Kay Diving",
-        "description": "Plongée guidée dans les cenotes de Tulum : deux ou trois plongées, équipement, entrées et transport sur les sites compris. Dès 200 $ US. Open Water exigé.",
+        "description": "Plongée guidée dans les cenotes de Tulum : deux ou trois plongées, équipement, entrées et transport sur les sites compris. Dès 170 $ US. Open Water exigé.",
         "h1": "Plongée en cenote à Tulum",
         "lede": "Deux ou trois plongées dans les cavernes noyées de la Riviera Maya, avec un guide qui les connaît une par une. Les cenotes de la journée, vous les choisissez avec nous.",
         "who": "Cette sortie s'adresse aux plongeurs certifiés. Avec un Open Water, vous plongez les cenotes qui restent dans les dix-huit mètres, c'est-à-dire la plupart, et les plus beaux pour la lumière. Angelita et El Pit se plongent à trente mètres : ceux-là demandent un Advanced Open Water ou un Deep Diver — ce n'est pas notre règle, c'est la profondeur. Si vous n'avez jamais plongé, ce n'est pas encore pour vous : commencez par le Discover Scuba, qui existe précisément pour ça. Nous plongeons quatre plongeurs par guide au maximum, et la proportion ne se négocie pas : plus de monde, plus de guides — un groupe de huit part ensemble, avec deux.",
@@ -195,7 +198,7 @@
           },
           {
             "q": "Combien ça coûte ?",
-            "a": "Deux plongées 200 $ US par personne, trois plongées 250 $ US. Équipement, entrée des cenotes, transport entre les sites et collations compris ; la prise en charge à l'hôtel s'ajoute à part."
+            "a": "Deux plongées 170 $ US par personne, trois plongées 220 $ US (deux à Dos Ojos et une dans un autre cenote), ou 270 $ US pour trois plongées dans trois cenotes différents. Équipement, entrée des cenotes, transport entre les sites et collations compris ; dans le village de Tulum, on passe vous prendre sans supplément."
           }
         ]
       },
@@ -276,7 +279,7 @@
           },
           {
             "q": "Combien ça coûte ?",
-            "a": "Une plongée 140 $ US par personne, deux plongées 200 $ US. Matériel, entrée du cenote, transport sur le site et collations compris."
+            "a": "Une plongée 140 $ US par personne, deux plongées 170 $ US. Matériel, entrée du cenote, transport sur le site et collations compris."
           },
           {
             "q": "Et si je veux me certifier ensuite ?",
@@ -286,7 +289,7 @@
       },
       "reef-cenote": {
         "title": "Récif et cenote dans la même journée, à Tulum | Kay Diving",
-        "description": "Deux plongées en une journée : le récif de Tankah en eau salée et Casa Cenote en eau douce. Matériel, entrées et transferts compris. 200 $ US. Open Water.",
+        "description": "Deux plongées en une journée : le récif de Tankah en eau salée et Casa Cenote en eau douce. Matériel, entrées et transferts compris. 170 $ US. Open Water.",
         "h1": "Récif et cenote dans la même journée",
         "lede": "Les deux moitiés de ce qui rend cette côte unique, dans la même matinée : le récif au large de Tankah et l'eau douce de Casa Cenote.",
         "who": "Pour les plongeurs Open Water qui n'ont qu'une journée et préfèrent ne pas choisir. C'est aussi la meilleure façon de comprendre pourquoi on vient plonger ici : en quelques kilomètres, l'eau, la lumière, la vie et la sensation changent entièrement. Dans les cenotes nous plongeons quatre plongeurs par guide au maximum, et la proportion ne se négocie pas : plus de monde, plus de guides.",
@@ -312,7 +315,7 @@
           },
           {
             "q": "Que comprend la sortie ?",
-            "a": "Les deux plongées, le matériel, l'entrée du cenote, le transport entre les sites et les collations. 200 $ US par personne."
+            "a": "Les deux plongées, le matériel, l'entrée du cenote, le transport entre les sites et les collations. 170 $ US par personne."
           },
           {
             "q": "Y a-t-il du courant sur le récif ?",
@@ -367,7 +370,7 @@
       },
       "bull-sharks": {
         "title": "Plongée avec les requins-bouledogues à Playa del Carmen | Kay Diving",
-        "description": "Deux plongées depuis le bateau avec les requins-bouledogues au large de Playa del Carmen, de novembre à mars. Départ de Tulum. 250 $ US. Advanced exigé.",
+        "description": "Deux plongées depuis le bateau avec les requins-bouledogues au large de Playa del Carmen, de novembre à mars. Départ de Tulum. 250 $ US, ou 220 $ par personne à partir de 2 plongeurs. Advanced exigé.",
         "h1": "Plongée avec les requins-bouledogues",
         "lede": "Chaque hiver, les femelles requins-bouledogues remontent vers la côte au large de Playa del Carmen. Nous faisons les quarante-cinq minutes de route et nous allons les voir.",
         "who": "Pour les plongeurs Advanced Open Water ou équivalent, sans exception — c'est de la plongée depuis un bateau, en pleine eau, avec de grands animaux. Si vous avez l'Open Water et que vous voulez faire cela, le chemin passe d'abord par l'Advanced.",
@@ -397,7 +400,7 @@
           },
           {
             "q": "Que comprend la sortie ?",
-            "a": "Les deux plongées, le matériel, le transport depuis Tulum et les collations. 250 $ US par personne."
+            "a": "Les deux plongées, le matériel, le transport depuis Tulum et les collations. 250 $ US seul ; à partir de 2 plongeurs, 220 $ US par personne."
           }
         ]
       },
@@ -488,7 +491,9 @@
       "gallery-1": "La descente · un cenote de Tulum",
       "gallery-dos-ojos": "Lumière dans la caverne · Dos Ojos",
       "gallery-3": "Sous le ponton · Casa Cenote",
-      "gallery-bull-shark": "Requin bouledogue au large de Playa del Carmen"
+      "gallery-bull-shark": "Requin bouledogue au large de Playa del Carmen",
+      "gallery-dos-ojos-light": "Rayons de lumière · Dos Ojos",
+      "gallery-dos-ojos-pillars": "Entre les piliers · Dos Ojos"
     }
   },
   "reviews": {
@@ -708,7 +713,7 @@
     "rTotal": "Total",
     "rDeposit": "Acompte",
     "halfDayLabel": "Demi-journée",
-    "fine": "Équipement, entrée des cenotes, transport sur les sites et collations inclus. Tarifs par personne en USD ; la prise en charge est par réservation. L’acompte est débité en pesos mexicains et le solde se règle sur place le jour même. Si vous réglez le solde en dollars, c'est le taux de change du jour qui s'applique.",
+    "fine": "Équipement, entrée des cenotes, transport sur les sites et collations inclus. Tarifs par personne en USD ; la prise en charge est par réservation et par jour. L’acompte est débité en pesos mexicains et le solde se règle sur place le jour même. Si vous réglez le solde en dollars, c'est le taux de change du jour qui s'applique.",
     "certNote": "Le jour J, montrez votre certification à votre guide — la carte ou une copie sur votre téléphone. Sans elle, nous ne pouvons pas vous emmener plonger. Jusqu'à 20 m : Open Water ou équivalent. Au-delà : au moins Advanced Open Water ou équivalent.",
     "mpDescription": "Acompte de {percent} % — le solde se règle sur place le jour même.",
     "mpDescriptionFull": "Payé en totalité — plus rien à régler le jour même.",
@@ -730,9 +735,16 @@
     "outOfSeason": "Les requins bouledogues ne sont là que {season}. Choisissez une date dans la saison, ou écrivez-nous et nous vous dirons quand ils arrivent.",
     "rSeason": "Saison",
     "sSites": "03 — Où vous plongez",
+    "dayN": "Jour {n}",
+    "removeDay": "Retirer ce jour",
+    "addDay": "+ Ajouter un autre jour de plongée",
+    "addDayNote": "À partir de {days} jours de plongée dans la même réservation, chaque jour de plongée coûte {usd} $ de moins par personne.",
+    "rDiscount": "Remise plusieurs jours",
+    "errDateTwice": "Chaque jour doit avoir une date différente.",
     "siteDive": "Plongée {n}",
     "sitePick": "Choisissez un cenote",
     "siteBase": "Avec trois plongées, les deux premières se font à Dos Ojos et vous choisissez le cenote de la troisième.",
+    "siteDifferent": "Choisissez un cenote différent pour chacune des trois plongées.",
     "siteDeep": "Advanced ou Deep",
     "rSites": "Sites",
     "errSites": "Choisissez un cenote pour chaque plongée.",
@@ -764,7 +776,7 @@
       },
       {
         "q": "Pouvez-vous venir me chercher à mon hôtel ?",
-        "a": "Nous nous retrouvons au Easy Chango Dive Center, sur Andrómeda Oriente, Tulum Centro, sans frais supplémentaires. Kay Diving travaille en ligne et n'a pas de local : c'est le centre qui nous fournit les blocs, et c'est là que la journée commence. Si vous logez dans le village de Tulum, nous pouvons venir vous chercher et vous ramener pour 20 $ pour toute la réservation. Si vous êtes hors du village ou dans la zone hôtelière, nous ne pouvons pas venir, mais nous pouvons vous ramener ensuite pour 10 $."
+        "a": "Nous nous retrouvons au Easy Chango Dive Center, sur Andrómeda Oriente, Tulum Centro, sans frais supplémentaires. Kay Diving travaille en ligne et n'a pas de local : c'est le centre qui nous fournit les blocs, et c'est là que la journée commence. Si vous logez dans le village de Tulum, nous venons vous chercher et vous ramenons sans frais supplémentaires. Si vous êtes hors du village ou dans la zone hôtelière, nous ne pouvons pas venir, mais nous pouvons vous ramener ensuite pour 20 $ pour toute la réservation."
       },
       {
         "q": "À quelle heure partez-vous ?",
@@ -848,12 +860,12 @@
       "tulum-town": {
         "name": "N'importe où dans le village de Tulum",
         "text": "On passe vous prendre avant la sortie et on vous ramène après.",
-        "price": "+20 $"
+        "price": "Inclus"
       },
       "outside-town": {
         "name": "Hors du village ou zone hôtelière",
         "text": "On ne peut pas aller vous chercher jusque-là, mais on peut vous ramener après.",
-        "price": "+10 $ retour seul"
+        "price": "+20 $ retour seul"
       }
     },
     "timesTag": "Heures de départ",
@@ -873,6 +885,8 @@
       "noCert": "Non précisé"
     },
     "diver": {
+      "tripLabel": "Votre réservation",
+      "tripValue": "Jour {n} sur {total} · remise plusieurs jours incluse",
       "subject": "Votre plongée est réservée — {date}",
       "preheader": "Acompte reçu. Tout pour la journée est ci-dessous.",
       "kicker": "Réservation confirmée",
@@ -1048,7 +1062,8 @@
       "angelita": "Un plongeur au-dessus du nuage de sulfure du cenote Angelita, parmi les branches mortes",
       "tak-be-luum": "Un plongeur, lampe allumée, dans une galerie de roche claire du cenote Tak Be Luum",
       "nicte-ha": "L'eau turquoise et limpide du cenote Nicte-Ha, couverte de nénuphars, au pied d'une paroi de roche et de jungle",
-      "nohoch-nah-chich": "L'eau turquoise du cenote Nohoch Nah Chich sous une voûte de roche, un escalier de bois qui descend vers l'eau"
+      "nohoch-nah-chich": "L'eau turquoise du cenote Nohoch Nah Chich sous une voûte de roche, un escalier de bois qui descend vers l'eau",
+      "dreamgate": "Un plongeur en sidemount éclairant à la lampe la roche claire d'une galerie du Cenote Dreamgate, le long du fil d'Ariane"
     },
     "arts": {
       "cavern": "Une plongée en caverne : stalactites et stalagmites encadrant la sortie bleue au loin. La lumière du jour reste toujours en vue.",
@@ -1465,7 +1480,10 @@
           "Une palme bleue au premier plan et la lampe d'un autre plongeur derrière, dans les passages sombres de Dos Ojos",
           "Un plongeur éclaire la roche claire de sa lampe, des bulles qui montent, à Dos Ojos",
           "Un plongeur à côté d'un grand bloc de roche blanche, près du fil d'Ariane, à Dos Ojos",
-          "La lampe d'un plongeur parmi les stalactites et les colonnes de la caverne de Dos Ojos"
+          "La lampe d'un plongeur parmi les stalactites et les colonnes de la caverne de Dos Ojos",
+          "Un plongeur face à l'objectif sous les rayons de lumière qui entrent dans la caverne de Dos Ojos",
+          "Un plongeur près d'une grande colonne de roche à Dos Ojos, la lumière du jour en arrière-plan",
+          "Deux plongeurs en silhouette entre les piliers de la caverne de Dos Ojos, contre la lumière bleue de l'entrée"
         ]
       }
     }

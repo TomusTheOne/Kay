@@ -122,6 +122,17 @@ kay_page_start($b['name'], 'bookings.php', $admin);
         <div><dt><?= kay_th('Plongeurs') ?></dt><dd><?= (int) $b['divers'] ?></dd></div>
         <div><dt><?= kay_th('Niveau') ?></dt><dd><?= kay_h($b['certification'] !== '' ? $b['certification'] : '—') ?></dd></div>
         <div><dt><?= kay_th('Transport') ?></dt><dd><?= kay_h(kay_pickup_name($b['pickup'])) ?></dd></div>
+<?php if (($b['trip'] ?? '') !== ''):
+    // The other days booked and paid with this one.
+    $tripDays = kay_trip_rows($db, (string) $b['id']); ?>
+        <div><dt><?= kay_th('Plusieurs jours') ?></dt><dd>
+<?php foreach ($tripDays as $n => $d): ?>
+          <?= $n > 0 ? '<br>' : '' ?><?= $d['id'] === $b['id']
+              ? '<b>' . kay_h(kay_date_short((string) $d['dive_date']) . ' · ' . kay_product_name((string) $d['product'])) . '</b>'
+              : '<a href="booking.php?id=' . kay_h((string) $d['id']) . '">' . kay_h(kay_date_short((string) $d['dive_date']) . ' · ' . kay_product_name((string) $d['product'])) . '</a>' ?>
+<?php endforeach; ?>
+          <br><span class="small muted"><?= kay_th('Payés ensemble, avec la remise de plusieurs jours.') ?></span></dd></div>
+<?php endif; ?>
         <div><dt><?= kay_th('Langue') ?></dt><dd><?= kay_h(strtoupper($b['locale'])) ?></dd></div>
 <?php
 /* Who sent them, when anyone did. Hidden rather than shown as a dash: most

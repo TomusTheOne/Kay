@@ -292,6 +292,15 @@ function kay_migrations(): array
             "ALTER TABLE bookings ADD COLUMN referral_text VARCHAR(120) NOT NULL DEFAULT ''",
             "ALTER TABLE bookings ADD KEY bookings_referral_idx (referral_slug)",
         ],
+
+        // Several days in one booking. Each day stays a row of its own, so it
+        // sits on its own date in the planning; `trip` holds the first day's
+        // id on every day of the booking (empty for a single day), which is
+        // the reference Mercado Pago pays and the webhook settles together.
+        12 => [
+            "ALTER TABLE bookings ADD COLUMN trip CHAR(36) NOT NULL DEFAULT ''",
+            "ALTER TABLE bookings ADD KEY bookings_trip_idx (trip)",
+        ],
     ];
 }
 

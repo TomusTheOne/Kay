@@ -8,8 +8,10 @@ import { useEffect, useRef, useState } from "react";
  * and the button stops it, because anything that moves for longer than five
  * seconds has to be stoppable.
  */
-export default function GalleryVideo({ src, poster, label, play, pause }: {
+export default function GalleryVideo({ src, poster, label, play, pause, width = 540, height = 960 }: {
   src: string; poster: string; label: string; play: string; pause: string;
+  /** the clip's own size, so the browser reserves the right shape */
+  width?: number; height?: number;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -36,7 +38,7 @@ export default function GalleryVideo({ src, poster, label, play, pause }: {
   return (
     <>
       <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none"
-             aria-label={label} width={540} height={960} />
+             aria-label={label} width={width} height={height} />
       <button type="button" className="gal__play" onClick={toggle} aria-label={playing ? pause : play}>
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
           {playing
