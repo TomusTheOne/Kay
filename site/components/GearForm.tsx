@@ -22,6 +22,20 @@ interface Diver {
   shoeSystem: string; shoeSize: string;
   wetsuit: string; bcd: string; fins: string;
 }
+const LAST_DIVE = ["6m", "6m-2y", "2y+", "never"] as const;
+const DIVES_TOTAL = ["<10", "10-25", "25-100", "100+"] as const;
+const WANTS = ["photos", "light", "wildlife", "calm", "learn", "thrill"] as const;
+
+interface Brief {
+  lastDive: string; divesTotal: string; cenoteBefore: boolean | null;
+  nerves: string; wants: string[]; ownGear: string; diet: string;
+  flightDate: string; guideLang: string; occasion: string;
+}
+const blankBrief = (guideLang: string): Brief => ({
+  lastDive: "", divesTotal: "", cenoteBefore: null, nerves: "", wants: [],
+  ownGear: "", diet: "", flightDate: "", guideLang, occasion: "",
+});
+
 interface Booking {
   kind: "dive" | "snorkel";
   divers: number;
@@ -30,6 +44,7 @@ interface Booking {
   product: string;
   answers: Array<{ diver: number; name: string; heightCm: number | null; weightKg: number | null;
                    shoe: string; wetsuit: string; bcd: string; fins: string }>;
+  brief: Brief | null;
 }
 
 /** The booking id and its token, from the link in the confirmation email. */
@@ -56,6 +71,7 @@ export default function GearForm({
   const [state, setState] = useState<"loading" | "ready" | "invalid" | "closed" | "error" | "sending" | "saved">("loading");
   const [booking, setBooking] = useState<Booking | null>(null);
   const [divers, setDivers] = useState<Diver[]>([]);
+  const [brief, setBrief] = useState<Brief>(() => blankBrief(locale));
   const [problem, setProblem] = useState("");
 
   useEffect(() => {
@@ -68,6 +84,7 @@ export default function GearForm({
       if (!res.ok) return setState("error");
       const data: Booking = await res.json();
       setBooking(data);
+      if (data.brief) setBrief({ ...blankBrief(locale), ...data.brief });
       setDivers(Array.from({ length: data.divers }, (_, i) => {
         const a = data.answers.find((x) => x.diver === i + 1);
         const d = blank(defaultShoe);
@@ -90,7 +107,7 @@ export default function GearForm({
       setState("ready");
     };
     load().catch(() => setState("error"));
-  }, [defaultShoe]);
+  }, [defaultShoe, locale]);
 
   const snorkel = booking?.kind === "snorkel";
   const who = (i: number) => divers[i]?.name.trim() || (snorkel ? t.person : t.diver).replace("{n}", String(i + 1));
@@ -118,7 +135,7 @@ export default function GearForm({
       const res = await fetch("/api/gear.php", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...readLink(), divers: payload }),
+        body: JSON.stringify({ ...readLink(), divers: payload, brief }),
       });
       if (res.ok) {
         setState("saved");
@@ -140,6 +157,25 @@ export default function GearForm({
         { weekday: "long", day: "numeric", month: "long" })
     : "";
 
+  /* The brief's own pills: unlike the sizes, there is no "not sure" — these
+     are questions about a person's own week, and an unanswered one simply
+     stays unanswered. */
+  const choice = (name: string, list: readonly string[], value: string,
+                  label: (v: string) => string, set: (v: string) => void) => (
+    <div className="pills" role="radiogroup">
+      {list.map((v) => (
+        <label className="pill" key={v}>
+          <input type="radio" name={name} checked={value === v} onChange={() => set(v)} />
+          <span>{label(v)}</span>
+        </label>
+      ))}
+    </div>
+  );
+
+  const toggleWant = (w: string) =>
+    setBrief((b) => ({ ...b,
+      wants: b.wants.includes(w) ? b.wants.filter((x) => x !== w) : [...b.wants, w] }));
+
   const sizePills = (name: string, list: readonly string[], value: string, set: (v: string) => void) => (
     <div className="pills" role="radiogroup">
       {[...list, "?"].map((s) => (
@@ -153,6 +189,20 @@ export default function GearForm({
 
   return (
     <main className="bay shell gear">
+      {/* The brand mark, which this page did not have. It arrives by a link in
+          an email and is the only Kay Diving page some people see before the
+          morning of their dive — a form with no name on it reads like a form
+          from nobody. Not a link: there is nowhere to go from here but back
+          to the questions. */}
+      <div className="mark gear__mark">
+        <img className="mark__ico" src="/assets/brand/icon.svg"
+             width="40" height="40" alt="" aria-hidden="true" />
+        <span className="mark__txt">
+          <b className="mark__name">Kay Diving</b>
+          <span className="mark__sub">TULUM · MÉXICO</span>
+        </span>
+      </div>
+
       <p className="tag">{t.tag}</p>
       <h1 className="dsp dsp-lg">{t.h1}</h1>
       {booking && (
@@ -174,6 +224,99 @@ export default function GearForm({
       {booking && (state === "ready" || state === "sending") && (
         <form className="gear__form" onSubmit={submit} noValidate>
           <p className="gear__intro">{snorkel ? t.introSnorkel : t.intro}</p>
+
+          {/* About the group, asked once. The sizes below are a body; this is
+              a day. Every question changes something Kay does that morning —
+              one that changes nothing is one the diver can feel is for show.
+
+              No health question, deliberately: the PADI medical statement is
+              a separate signed document, and a casual one here would invite
+              someone to believe they had already declared it. */}
+          <fieldset className="gear__diver gear__brief">
+            <legend className="gear__who">{t.briefLegend}</legend>
+            <p className="slate__fine">{t.briefIntro}</p>
+
+            {!snorkel && (
+              <>
+                <div className="fgroup">
+                  <span className="flabel">{t.qLastDive}</span>
+                  {choice("lastDive", LAST_DIVE, brief.lastDive,
+                          (v) => t[`last_${v}`] ?? v, (v) => setBrief((b) => ({ ...b, lastDive: v })))}
+                </div>
+                <div className="fgroup">
+                  <span className="flabel">{t.qDivesTotal}</span>
+                  {choice("divesTotal", DIVES_TOTAL, brief.divesTotal,
+                          (v) => v, (v) => setBrief((b) => ({ ...b, divesTotal: v })))}
+                </div>
+                <div className="fgroup">
+                  <span className="flabel">{t.qCenoteBefore}</span>
+                  {choice("cenoteBefore", ["yes", "no"],
+                          brief.cenoteBefore === null ? "" : brief.cenoteBefore ? "yes" : "no",
+                          (v) => (v === "yes" ? t.yes : t.no),
+                          (v) => setBrief((b) => ({ ...b, cenoteBefore: v === "yes" })))}
+                </div>
+              </>
+            )}
+
+            <div className="fgroup">
+              <label className="flabel" htmlFor="nerves">{t.qNerves}</label>
+              <textarea className="field" id="nerves" rows={2} maxLength={400}
+                        placeholder={t.nervesPh} value={brief.nerves}
+                        onChange={(e) => setBrief((b) => ({ ...b, nerves: e.target.value }))} />
+              <p className="slate__fine">{t.nervesHint}</p>
+            </div>
+
+            <div className="fgroup">
+              <span className="flabel">{t.qWants}</span>
+              <div className="pills">
+                {WANTS.map((w) => (
+                  <label className="pill" key={w}>
+                    <input type="checkbox" checked={brief.wants.includes(w)} onChange={() => toggleWant(w)} />
+                    <span>{t[`want_${w}`] ?? w}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {!snorkel && (
+              <div className="fgroup">
+                <label className="flabel" htmlFor="owngear">{t.qOwnGear}</label>
+                <input className="field" id="owngear" maxLength={200} placeholder={t.ownGearPh}
+                       value={brief.ownGear} autoComplete="off"
+                       onChange={(e) => setBrief((b) => ({ ...b, ownGear: e.target.value }))} />
+              </div>
+            )}
+
+            <div className="row2">
+              <div className="fgroup">
+                <label className="flabel" htmlFor="diet">{t.qDiet}</label>
+                <input className="field" id="diet" maxLength={200} placeholder={t.dietPh}
+                       value={brief.diet} autoComplete="off"
+                       onChange={(e) => setBrief((b) => ({ ...b, diet: e.target.value }))} />
+              </div>
+              <div className="fgroup">
+                <label className="flabel" htmlFor="flight">{t.qFlight}</label>
+                <input className="field" id="flight" type="date" value={brief.flightDate}
+                       onChange={(e) => setBrief((b) => ({ ...b, flightDate: e.target.value }))} />
+                <p className="slate__fine">{t.flightHint}</p>
+              </div>
+            </div>
+
+            <div className="fgroup">
+              <span className="flabel">{t.qLang}</span>
+              {choice("guideLang", ["es", "en", "fr"], brief.guideLang,
+                      (v) => t[`lang_${v}`] ?? v, (v) => setBrief((b) => ({ ...b, guideLang: v })))}
+            </div>
+
+            <div className="fgroup">
+              <label className="flabel" htmlFor="occasion">{t.qOccasion}</label>
+              <input className="field" id="occasion" maxLength={200} placeholder={t.occasionPh}
+                     value={brief.occasion} autoComplete="off"
+                     onChange={(e) => setBrief((b) => ({ ...b, occasion: e.target.value }))} />
+            </div>
+
+            <p className="slate__fine">{t.medicalNote}</p>
+          </fieldset>
 
           {!snorkel && (
             <div className="fgroup">

@@ -301,6 +301,35 @@ function kay_migrations(): array
             "ALTER TABLE bookings ADD COLUMN trip CHAR(36) NOT NULL DEFAULT ''",
             "ALTER TABLE bookings ADD KEY bookings_trip_idx (trip)",
         ],
+
+        // What the diver tells us before the day, alongside their sizes.
+        //
+        // One row per booking, not per diver: the sizes are a body, this is a
+        // group. Every column exists because an answer changes something Kay
+        // does that morning — a question that changes nothing is one the
+        // diver can feel is for show. flight_date is the one that is not
+        // courtesy: nobody flies within a day of diving, and learning that in
+        // the car park is learning it too late.
+        //
+        // Deliberately NO medical column. The PADI medical statement is a
+        // separate signed document, and a casual health question here would
+        // invite someone to believe they had already declared it.
+        13 => [
+            "CREATE TABLE IF NOT EXISTS booking_brief (
+               booking_id     CHAR(36)     NOT NULL PRIMARY KEY,
+               last_dive      VARCHAR(16)  NOT NULL DEFAULT '',
+               dives_total    VARCHAR(16)  NOT NULL DEFAULT '',
+               cenote_before  TINYINT(1)   NULL,
+               nerves         VARCHAR(400) NOT NULL DEFAULT '',
+               wants          VARCHAR(160) NOT NULL DEFAULT '',
+               own_gear       VARCHAR(200) NOT NULL DEFAULT '',
+               diet           VARCHAR(200) NOT NULL DEFAULT '',
+               flight_date    DATE         NULL,
+               guide_lang     CHAR(2)      NOT NULL DEFAULT '',
+               occasion       VARCHAR(200) NOT NULL DEFAULT '',
+               updated_at     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+        ],
     ];
 }
 
