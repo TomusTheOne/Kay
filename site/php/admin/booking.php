@@ -165,6 +165,54 @@ if ($refName !== ''): ?>
       </details>
     </section>
 
+<?php
+/* What the diver told us before the day. Above the sizes on purpose: a size
+   is a fact to look up, this is something to have read before meeting them. */
+$brief = kay_brief_for($db, (string) $b['id']);
+$flags = $brief === null ? [] : kay_brief_flags($brief, (string) $b['dive_date']);
+$wants = $brief === null || $brief['wants'] === '' ? [] : explode(',', (string) $brief['wants']);
+if ($brief !== null && kay_brief_filled($brief)): ?>
+    <section class="card">
+      <header class="card__head"><h2><?= kay_th('Avant la plongée') ?></h2></header>
+<?php foreach ($flags as $flag): ?>
+      <p class="alert" role="note"><?= kay_h($flag) ?></p>
+<?php endforeach; ?>
+      <dl class="srow">
+<?php if ($brief['last_dive'] !== ''): ?>
+        <div><dt><?= kay_th('Dernière plongée') ?></dt>
+          <dd><?= kay_th(KAY_BRIEF_LAST_TEXT[$brief['last_dive']] ?? $brief['last_dive']) ?></dd></div>
+<?php endif; ?>
+<?php if ($brief['dives_total'] !== ''): ?>
+        <div><dt><?= kay_th('Plongées au total') ?></dt><dd><?= kay_h($brief['dives_total']) ?></dd></div>
+<?php endif; ?>
+<?php if ($brief['cenote_before'] !== null): ?>
+        <div><dt><?= kay_th('A déjà plongé un cenote') ?></dt>
+          <dd><?= (int) $brief['cenote_before'] ? kay_th('Oui') : kay_th('Non') ?></dd></div>
+<?php endif; ?>
+<?php if ($wants !== []): ?>
+        <div><dt><?= kay_th('Vient pour') ?></dt>
+          <dd><?= kay_h(implode(' · ', array_map(
+                static fn(string $w): string => kay_t(KAY_BRIEF_WANTS_TEXT[$w] ?? $w), $wants))) ?></dd></div>
+<?php endif; ?>
+<?php if ($brief['own_gear'] !== ''): ?>
+        <div><dt><?= kay_th('Matériel personnel') ?></dt><dd><?= kay_h($brief['own_gear']) ?></dd></div>
+<?php endif; ?>
+<?php if ($brief['diet'] !== ''): ?>
+        <div><dt><?= kay_th('Allergies / régime') ?></dt><dd><?= kay_h($brief['diet']) ?></dd></div>
+<?php endif; ?>
+<?php if (($brief['flight_date'] ?? null) !== null): ?>
+        <div><dt><?= kay_th('Vol') ?></dt><dd><?= kay_h(kay_date_short((string) $brief['flight_date'])) ?></dd></div>
+<?php endif; ?>
+<?php if ($brief['guide_lang'] !== ''): ?>
+        <div><dt><?= kay_th('Langue souhaitée') ?></dt><dd><?= kay_h(strtoupper($brief['guide_lang'])) ?></dd></div>
+<?php endif; ?>
+<?php if ($brief['occasion'] !== ''): ?>
+        <div><dt><?= kay_th('Occasion') ?></dt><dd><?= kay_h($brief['occasion']) ?></dd></div>
+<?php endif; ?>
+      </dl>
+    </section>
+<?php endif; ?>
+
     <section class="card">
       <header class="card__head"><h2><?= kay_th('Tailles de l’équipement') ?></h2>
         <?php if ($gear !== []): ?><span class="muted small"><?= kay_h(kay_tn(count($gear), '{n} fiche', '{n} fiches')) ?></span><?php endif; ?></header>

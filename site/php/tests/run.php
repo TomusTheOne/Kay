@@ -1248,5 +1248,60 @@ foreach ($ids as $gone) {
 }
 $db->exec("DELETE FROM partners WHERE slug IN ('hotel-jashita','closed-shop')");
 
+/* -------------------------------------------------- before the dive -- */
+
+echo "\nThe brief only asks what changes the day, and flags what cannot wait\n";
+require __DIR__ . '/../lib/brief.php';
+
+$c = kay_brief_clean([
+    'lastDive' => '2y+', 'divesTotal' => '10-25', 'cenoteBefore' => false,
+    'nerves' => '  la oscuridad  ', 'wants' => ['photos', 'calm', 'photos', 'nonsense'],
+    'ownGear' => 'computadora', 'diet' => 'sin gluten', 'flightDate' => '2099-07-16',
+    'guideLang' => 'es', 'occasion' => 'cumpleaños',
+]);
+check('a known answer is kept',          $c['last_dive'], '2y+');
+check('"no" is not "unanswered"',        $c['cenote_before'], 0);
+check('free text is trimmed',            $c['nerves'], 'la oscuridad');
+check('wants keep their order',          $c['wants'], 'photos,calm');
+check('an invented want is dropped',     str_contains($c['wants'], 'nonsense'), false);
+check('an invented answer is dropped',   kay_brief_clean(['lastDive' => 'yesterday'])['last_dive'], '');
+check('a malformed flight date is not a date', kay_brief_clean(['flightDate' => '16/07/2099'])['flight_date'], null);
+check('an unanswered cenote question stays unanswered', kay_brief_clean([])['cenote_before'], null);
+check('an empty brief is empty, not wrong', kay_brief_filled(kay_brief_clean([])), false);
+check('...and a filled one is filled',      kay_brief_filled($c), true);
+
+// The three things a guide must be told before the briefing, rather than read
+// off a table: what worries the diver, a flight too close, years out.
+$flags = kay_brief_flags($c, '2099-07-15');
+check('nerves are flagged',                   (bool) preg_grep('/oscuridad/', $flags), true);
+check('a next-day flight is flagged',         (bool) preg_grep('/2099-07-16/', $flags), true);
+check('two years out of the water is flagged', (bool) preg_grep('/dos a/u', $flags), true);
+check('a flight a week later is not', kay_brief_flags(
+    kay_brief_clean(['flightDate' => '2099-07-25']), '2099-07-15'), []);
+check('a dive with nothing to say says nothing', kay_brief_flags(kay_brief_clean([]), '2099-07-15'), []);
+
+// There is no medical question, and there must not be one: the PADI statement
+// is a separate signed document, and a casual field here would invite a diver
+// to believe they had already declared something.
+check('the brief asks nothing medical',
+      array_intersect(['medical', 'health', 'conditions', 'medication'], array_keys($c)), []);
+
+$bid = 'brief-' . bin2hex(random_bytes(8));
+$db->prepare(
+    "INSERT INTO bookings (id, product, dives, dive_date, divers, pickup, name, email,
+       total_usd_cents, total_mxn_cents, deposit_usd_cents, deposit_mxn_cents, status)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)"
+)->execute([$bid, 'cenote-diving', 2, '2099-07-15', 2, 'tulum-town', 'T', 't@example.com',
+            28000, 500000, 8400, 150000, 'paid']);
+check('it saves',                 kay_brief_save($db, $bid, $c), true);
+check('and comes back',           kay_brief_for($db, $bid)['nerves'], 'la oscuridad');
+check('saving again replaces it', (static function () use ($db, $bid): ?string {
+    kay_brief_save($db, $bid, kay_brief_clean(['nerves' => 'ya no']));
+    return kay_brief_for($db, $bid)['nerves'];
+})(), 'ya no');
+check('a booking with no brief has none', kay_brief_for($db, 'nobody-at-all'), null);
+$db->prepare('DELETE FROM booking_brief WHERE booking_id = ?')->execute([$bid]);
+$db->prepare('DELETE FROM bookings WHERE id = ?')->execute([$bid]);
+
 printf("\n%d passed, %d failed\n\n", $passed, $failed);
 exit($failed === 0 ? 0 : 1);
