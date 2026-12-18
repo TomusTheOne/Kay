@@ -721,6 +721,15 @@ select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 .sites__r b{font-family:var(--mono);font-size:.76rem;color:var(--foam);white-space:nowrap}
 
 /* ------------------------------------------------------- Pickup options --- */
+/* The meeting point's street. An <address> so it is what it is; not italic,
+   because the browser's default italic reads as an aside and this is the one
+   line someone copies into a maps app at seven in the morning. */
+.meet__at{font-style:normal;margin-top:1rem;line-height:1.75;color:var(--foam-72)}
+.meet__go{display:inline-flex;align-items:center;gap:.5rem;margin-top:.9rem;
+  color:var(--turq);font-size:.92rem;font-weight:500}
+.meet__go:hover{color:var(--foam)}
+.meet__go svg{transition:transform .25s var(--ease)}
+.meet__go:hover svg{transform:translateX(4px)}
 .pick{display:flex;flex-direction:column;border-top:1px solid var(--line-soft)}
 .pick li{display:flex;justify-content:space-between;gap:1.5rem;align-items:flex-start;
   padding-block:1rem;border-bottom:1px solid var(--line-soft)}

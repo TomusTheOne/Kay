@@ -764,7 +764,7 @@
       },
       {
         "q": "¿Pueden pasar por mí a mi hotel?",
-        "a": "Nos vemos en Easy Chango Dive Center, en Tulum, sin costo extra. Si te quedas en el pueblo de Tulum podemos pasar por ti y regresarte por $20 por toda la reservación. Si estás fuera del pueblo o en la zona hotelera no podemos ir por ti, pero sí podemos regresarte después por $10."
+        "a": "Nos vemos en Easy Chango Dive Center, en Andrómeda Oriente, Tulum Centro, sin costo extra. Kay Diving trabaja en línea y no tiene local propio: ése es el centro que nos surte los tanques, y es donde arranca el día. Si te quedas en el pueblo de Tulum podemos pasar por ti y regresarte por $20 por toda la reservación. Si estás fuera del pueblo o en la zona hotelera no podemos ir por ti, pero sí podemos regresarte después por $10."
       },
       {
         "q": "¿A qué hora salen?",
@@ -837,7 +837,7 @@
     "tag": "Cómo llegar",
     "h2": "Dónde nos vemos,<br>y a qué hora.",
     "meetTag": "Punto de encuentro",
-    "meetText": "Nos vemos en Easy Chango Dive Center, en Tulum, el centro que nos surte los tanques. Llegar con nosotros no cuesta nada, y es donde empieza el día.",
+    "meetText": "Kay Diving trabaja en línea: no hay un local al que pasar a preguntar. Nos vemos en Easy Chango Dive Center, el centro que nos surte los tanques, y ahí empieza el día. Llegar con nosotros no cuesta nada.",
     "pickupTag": "Si prefieres que pasemos por ti",
     "pickups": {
       "meeting-point": {
@@ -859,7 +859,8 @@
     "timesTag": "Horarios de salida",
     "timesText": "Tres salidas fijas. También puedes proponer otra hora — dínoslo al reservar y la revisamos antes de confirmar.",
     "limitsTag": "Las últimas salidas",
-    "limits": "Dos inmersiones en cenote salen a más tardar a la 1:30 p. m. Una sola inmersión, solo en Casa Cenote, puede salir hasta las 3:00 p. m."
+    "limits": "Dos inmersiones en cenote salen a más tardar a la 1:30 p. m. Una sola inmersión, solo en Casa Cenote, puede salir hasta las 3:00 p. m.",
+    "meetDirections": "Cómo llegar en Google Maps"
   },
   "emails": {
     "common": {

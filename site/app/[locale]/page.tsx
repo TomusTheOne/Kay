@@ -376,6 +376,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <div data-rise data-rise-d="1" style={{ maxWidth: "38ch" }}>
               <p className="tag tag--plain">{t.logistics.meetTag}</p>
               <p className="muted" style={{ marginTop: ".6rem" }}>{t.logistics.meetText}</p>
+              {/* The street, which the page never gave: "Easy Chango Dive
+                  Center" is a name you can only act on if you already know
+                  the town. Marked up as an address so a phone offers it to
+                  the maps app, and linked straight to directions — at seven
+                  in the morning nobody wants to retype a street name. */}
+              <address className="meet__at">
+                {SHOP.meetingPoint}<br />{SHOP.meetingAddress}
+              </address>
+              <a className="meet__go" href={SHOP.meetingMap} target="_blank" rel="noopener">
+                {t.logistics.meetDirections}
+                <svg width="14" height="8" viewBox="0 0 14 8" fill="none" aria-hidden="true">
+                  <path d="M1 4h11M9 1l3 3-3 3" stroke="currentColor" strokeWidth="1.4"
+                        strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
             </div>
           </div>
 

@@ -764,7 +764,7 @@
       },
       {
         "q": "Can you pick me up from my hotel?",
-        "a": "We meet at Easy Chango Dive Center in Tulum at no extra cost. If you are staying in Tulum town we can collect you and drop you back for $20 for the whole booking. If you are outside town or in the hotel zone we cannot collect you, but we can drive you back afterwards for $10."
+        "a": "We meet at Easy Chango Dive Center, on Andrómeda Oriente, Tulum Centro, at no extra cost. Kay Diving works online and has no premises of its own: that is the centre our tanks come from, and it is where the day starts. If you are staying in Tulum town we can pick you up and drop you back for $20 for the whole booking. If you are outside town or in the hotel zone we cannot come out to you, but we can drop you back afterwards for $10."
       },
       {
         "q": "What time do you start?",
@@ -837,7 +837,7 @@
     "tag": "Getting there",
     "h2": "Where we meet,<br>and when.",
     "meetTag": "Meeting point",
-    "meetText": "We meet at Easy Chango Dive Center in Tulum, the centre that supplies our tanks. Coming to us costs nothing, and it is where the day starts.",
+    "meetText": "Kay Diving works online: there is no shop to walk into. We meet at Easy Chango Dive Center, the centre our tanks come from, and the day starts there. Meeting us there costs nothing.",
     "pickupTag": "If you would rather be collected",
     "pickups": {
       "meeting-point": {
@@ -859,7 +859,8 @@
     "timesTag": "Start times",
     "timesText": "Three fixed departures. You can also suggest another time — tell us when booking and we will check whether it works before confirming.",
     "limitsTag": "The last departures",
-    "limits": "Two cenote dives start by 13:30 at the latest. A single dive, at Casa Cenote only, can start as late as 15:00."
+    "limits": "Two cenote dives start by 13:30 at the latest. A single dive, at Casa Cenote only, can start as late as 15:00.",
+    "meetDirections": "Directions on Google Maps"
   },
   "emails": {
     "common": {

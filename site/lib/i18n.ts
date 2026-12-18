@@ -159,7 +159,7 @@ export interface Dictionary {
   };
   logistics: {
     tag: string; h2: string;
-    meetTag: string; meetText: string;
+    meetTag: string; meetText: string; meetDirections: string;
     pickupTag: string;
     pickups: Record<string, { name: string; text: string; price: string }>;
     timesTag: string; timesText: string;

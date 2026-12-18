@@ -764,7 +764,7 @@
       },
       {
         "q": "Pouvez-vous venir me chercher à mon hôtel ?",
-        "a": "On se retrouve au Easy Chango Dive Center, à Tulum, sans supplément. Si vous logez dans le village de Tulum, on peut venir vous chercher et vous ramener pour 20 $ pour toute la réservation. Si vous êtes hors du village ou en zone hôtelière, on ne peut pas venir vous chercher, mais on peut vous ramener après pour 10 $."
+        "a": "Nous nous retrouvons au Easy Chango Dive Center, sur Andrómeda Oriente, Tulum Centro, sans frais supplémentaires. Kay Diving travaille en ligne et n'a pas de local : c'est le centre qui nous fournit les blocs, et c'est là que la journée commence. Si vous logez dans le village de Tulum, nous pouvons venir vous chercher et vous ramener pour 20 $ pour toute la réservation. Si vous êtes hors du village ou dans la zone hôtelière, nous ne pouvons pas venir, mais nous pouvons vous ramener ensuite pour 10 $."
       },
       {
         "q": "À quelle heure partez-vous ?",
@@ -837,7 +837,7 @@
     "tag": "Le rendez-vous",
     "h2": "Où l'on se retrouve,<br>et à quelle heure.",
     "meetTag": "Point de rendez-vous",
-    "meetText": "On se retrouve au Easy Chango Dive Center, à Tulum, le centre qui nous fournit les blocs. Venir jusqu'à nous ne coûte rien, et c'est là que la journée commence.",
+    "meetText": "Kay Diving travaille en ligne : il n'y a pas de boutique où passer. Nous nous retrouvons à Easy Chango Dive Center, le centre qui nous fournit les blocs, et la journée commence là. Nous y rejoindre ne coûte rien.",
     "pickupTag": "Si vous préférez qu'on passe vous prendre",
     "pickups": {
       "meeting-point": {
@@ -859,7 +859,8 @@
     "timesTag": "Heures de départ",
     "timesText": "Trois départs fixes. Vous pouvez aussi proposer un autre horaire — dites-le en réservant, on vérifie avant de confirmer.",
     "limitsTag": "Les derniers départs",
-    "limits": "Deux plongées en cenote partent à 13h30 au plus tard. Une plongée seule, uniquement à Casa Cenote, peut partir jusqu'à 15h00."
+    "limits": "Deux plongées en cenote partent à 13h30 au plus tard. Une plongée seule, uniquement à Casa Cenote, peut partir jusqu'à 15h00.",
+    "meetDirections": "S'y rendre sur Google Maps"
   },
   "emails": {
     "common": {

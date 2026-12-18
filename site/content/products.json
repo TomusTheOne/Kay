@@ -38,7 +38,9 @@
     "opens": "08:00",
     "closes": "22:00",
     "email": "contact@kaydiving.com",
-    "meetingPoint": "Easy Chango Dive Center"
+    "meetingPoint": "Easy Chango Dive Center",
+    "meetingAddress": "Andrómeda Oriente, Tulum Centro, 77760 Tulum, Q.R.",
+    "meetingMap": "https://www.google.com/maps/search/?api=1&query=Easy+Chango+Dive+Center%2C+Andr%C3%B3meda+Oriente%2C+Tulum+Centro%2C+77760+Tulum%2C+Q.R."
   },
   "alwaysIncluded": [
     "equipment",
