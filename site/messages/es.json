@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Buceo en cenotes y arrecife en Tulum | Kay Diving — Cursos PADI",
-    "description": "Buceo guiado en cenotes y arrecife en Tulum, desde tu primera inmersión hasta PADI Open Water y Advanced. Equipo, entrada a los cenotes, transporte a los sitios y snacks incluidos. Desde ${from}."
+    "description": "Buceo en cenotes en Tulum con todo incluido — la entrada a los cenotes también. Centro 100 % mexicano, máximo 4 buzos por guía. Desde ${from}."
   },
   "nav": {
     "about": "Nosotros",
@@ -449,7 +449,7 @@
   "included": {
     "tag": "En cada precio",
     "h2": "Lo que no pagas<br>por separado.",
-    "intro": "Los centros de buceo en Tulum cotizan de maneras muy distintas. Esto es exactamente lo que nuestros precios ya cubren — y lo único que se cobra aparte.",
+    "intro": "Los centros de buceo en Tulum cotizan de maneras muy distintas, y la entrada a los cenotes no siempre va incluida — hay quien la cobra aparte, en efectivo, en la puerta. Aquí no. Esto es exactamente lo que nuestros precios ya cubren.",
     "items": {
       "equipment": {
         "name": "Equipo",

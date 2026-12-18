@@ -73,8 +73,13 @@ no improvisar y que digan lo mismo en todos lados.
 
 ### Corta (unos 160 caracteres — sirve también de meta descripción)
 
-- **ES** · Buceo guiado en cenotes y arrecife en Tulum, desde tu primera inmersión hasta PADI Open Water y Advanced. Equipo, entrada a los cenotes y transporte incluidos.
-- **EN** · Guided cenote and reef diving in Tulum, from a first try dive to PADI Open Water and Advanced. Equipment, cenote entrance and transport to the sites included.
+- **ES** · Buceo en cenotes en Tulum con todo incluido — la entrada a los cenotes también. Centro 100 % mexicano, máximo 4 buzos por guía. Desde $140.
+- **EN** · Cenote diving in Tulum with everything included — the cenote entrance fees too. A 100% Mexican dive centre, maximum 4 divers per guide. From $140.
+- **FR** · Plongée en cenote à Tulum, tout compris — l'entrée des cenotes aussi. Centre de plongée 100 % mexicain, 4 plongeurs maximum par guide. Dès 140 $.
+
+> **Ésta es la frase.** Va idéntica en Google, TripAdvisor, Zentacle, la bio de
+> Instagram y la web. Repetirla es lo que la vuelve tuya: es lo que hace la
+> competencia con la suya, y es gratis.
 
 ### Media (unos 300 caracteres)
 

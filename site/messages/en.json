@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Cenote & Reef Diving in Tulum | Kay Diving — PADI Courses & Guided Dives",
-    "description": "Guided cenote and reef diving in Tulum, from a first try dive to PADI Open Water and Advanced. Equipment, cenote entrance, transport to the dive sites and snacks included. From ${from}."
+    "description": "Cenote diving in Tulum with everything included — the cenote entrance fees too. A 100% Mexican dive centre, maximum 4 divers per guide. From ${from}."
   },
   "nav": {
     "about": "About",
@@ -449,7 +449,7 @@
   "included": {
     "tag": "In every price",
     "h2": "What you are not<br>paying extra for.",
-    "intro": "Dive centres in Tulum quote in very different ways. Here is exactly what our prices already cover — and the one thing that is charged separately.",
+    "intro": "Dive centres in Tulum quote in very different ways, and the cenote entrance is not always included — some charge it separately, in cash, at the gate. Not here. This is exactly what our prices already cover.",
     "items": {
       "equipment": {
         "name": "Equipment",
